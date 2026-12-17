@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Data Management & Backup{% endblock %}
+
+
+
+{% block main %}
+<div class="page-container--narrow animate-fade-in">
+
+  <div style="margin-bottom: var(--space-5);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 2px;">Database Backups &amp; Integrity</h1>
+    <span style="font-size: 0.8125rem; color: var(--ink-2);">SQLite WAL online backup API and system snapshots</span>
+  </div>
+
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-5);">
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-2);">
+      Export Database Backup (Excel Format)
+    </h2>
+    <p style="font-size: 0.875rem; color: var(--ink-2); line-height: 1.5; margin-bottom: var(--space-4);">
+      Generates and downloads a complete Excel workbook (<code>.xlsx</code>) containing all database tables and records (Users, Patients, Clinical Notes, Prescriptions, Audit Logs, and Settings) on separate structured sheets.
+    </p>
+
+    <button type="button" id="btn-create-backup" class="btn btn--primary btn--lg">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#file"/></svg>
+      Export Excel Backup (.xlsx)
+    </button>
+    <div id="backup-result-msg" style="margin-top: var(--space-3); font-size: 0.875rem; color: var(--success); font-weight: 600;"></div>
+  </div>
+
+  <div class="card" style="padding: var(--space-5); background: var(--surface-2); font-size: 0.8125rem; color: var(--ink-2);">
+    <strong>Crucial Recovery Notice:</strong>
+    Because biometric vectors are encrypted at rest with Fernet, database backups MUST be accompanied by a secure, offline copy of the server's <code>FERNET_KEY</code> from <code>.env</code>. Restoring a database without the matching key will make face templates unreadable.
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/admin.js';
+{% endblock %}

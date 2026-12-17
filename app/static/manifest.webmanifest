@@ -1,0 +1,20 @@
+{
+  "name": "FACE2CARE",
+  "short_name": "Face2Care",
+  "description": "Face-recognition emergency health record system",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F766E",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/static/img/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512 any",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "health"],
+  "lang": "en"
+}

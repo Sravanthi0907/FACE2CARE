@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D9488">
+  <meta name="csrf-token" content="{{ csrf_token | default('') }}">
+  <title>{% block title %}Emergency Health Records{% endblock %} — FACE2CARE</title>
+  
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/camera.css">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  {% block head_extra %}{% endblock %}
+</head>
+<body {% block body_attrs %}{% endblock %}>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Separate Modular Navigation Bars for Public Pages and Authenticated Portals -->
+  {% if active_portal %}
+    {% include "partials/navbar_portal.html" %}
+  {% else %}
+    {% include "partials/navbar_public.html" %}
+  {% endif %}
+
+  <div class="main-wrapper">
+    {% if active_portal and not hide_sidebar %}
+    <!-- Mobile drawer backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Centralized Reusable Sidebar Component -->
+    <aside class="sidebar" id="portal-sidebar" aria-label="Portal navigation">
+      {% if active_portal == 'patient' %}
+        {% include "partials/sidebar_patient.html" %}
+      {% elif active_portal == 'doctor' %}
+        {% include "partials/sidebar_doctor.html" %}
+      {% elif active_portal == 'admin' %}
+        {% include "partials/sidebar_admin.html" %}
+      {% endif %}
+    </aside>
+    {% endif %}
+
+    <main id="main-content" class="main-content" {% block main_attrs %}{% endblock %}>
+      {% block main %}{% endblock %}
+    </main>
+
+    <!-- Mobile Floating Ergonomic Pill Bottom Navigation -->
+    {% include "partials/bottom_nav.html" %}
+  </div>
+
+  <!-- Toast container for notifications -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal dialog overlay -->
+  <div id="dialog-overlay" role="dialog" aria-modal="true" hidden style="display: none;"></div>
+
+  <!-- Shared JavaScript Modules -->
+  <script type="module" src="/static/js/theme.js"></script>
+  <script type="module">
+    import { authApi } from '/static/js/api.js';
+    import '/static/js/ui.js';
+
+    // Mobile Hamburger Menu Drawer Toggle
+    const hamburgerBtn = document.getElementById('portal-hamburger-btn');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const sidebar = document.getElementById('portal-sidebar');
+
+    function toggleDrawer(open) {
+      const isOpen = open !== undefined ? open : !document.body.classList.contains('sidebar-open');
+      document.body.classList.toggle('sidebar-open', isOpen);
+      hamburgerBtn?.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    hamburgerBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDrawer();
+    });
+
+    backdrop?.addEventListener('click', () => toggleDrawer(false));
+
+    // Close mobile drawer when a nav link is clicked
+    sidebar?.querySelectorAll('.nav-item').forEach(link => {
+      link.addEventListener('click', () => toggleDrawer(false));
+    });
+
+    // Close drawer on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) {
+        toggleDrawer(false);
+      }
+    });
+
+    // Universal Logout Handler for all logout buttons and links
+    document.querySelectorAll('.logout-btn, #global-logout-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          await authApi.logout();
+        } catch (_) {}
+        window.location.href = '/signin';
+      });
+    });
+
+    {% block scripts %}{% endblock %}
+  </script>
+</body>
+</html>

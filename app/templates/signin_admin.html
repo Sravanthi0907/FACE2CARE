@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Administrator Authentication{% endblock %}
+
+{% block main %}
+<div class="auth-container page-container--auth animate-fade-in">
+
+  <div class="card" style="padding: var(--space-6); border: 1px solid var(--line);">
+    <div style="text-align: center; margin-bottom: var(--space-5);">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-2);">
+        <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#shield"/></svg>
+      </div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1);">Admin Authentication</h1>
+      <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0;">Authorized hospital administrators only. Password required.</p>
+    </div>
+
+    <form id="form-admin-login" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="input-admin-user">Admin Username or Phone</label>
+        <input type="text" id="input-admin-user" name="username" class="form-input" placeholder="e.g. admin or 10-digit phone" required autofocus autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-admin-pass">Admin Password</label>
+        <input type="password" id="input-admin-pass" name="password" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+        <span class="form-helper">Administrator access uses strict password hashing. No biometric login.</span>
+      </div>
+
+      <button type="submit" id="btn-admin-submit" class="btn btn--danger btn--block btn--lg">
+        Sign In as Administrator &rarr;
+      </button>
+    </form>
+
+    <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: center; font-size: 0.8125rem;">
+      <a href="/signin" style="color: var(--ink-3);">&larr; Return to Portal Chooser</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/signin_admin.js';
+{% endblock %}
+

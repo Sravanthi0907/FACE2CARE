@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Emergency Health Records{% endblock %}
+
+{% block main %}
+<div class="landing-container page-container animate-fade-in" style="max-width: 860px; margin: 0 auto; padding: var(--space-8) var(--space-4); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(75vh - var(--topbar-h)); text-align: center;">
+
+  <!-- Clinical Decision Support Badge -->
+  <div style="display: inline-flex; margin-bottom: var(--space-4);">
+    <span class="badge badge--dual-role" style="font-size: 0.9375rem; padding: 8px 20px; letter-spacing: 0.05em; font-weight: 700; border-radius: var(--radius-pill); box-shadow: var(--shadow-sm);">
+      <svg width="18" height="18" aria-hidden="true" style="margin-right: 8px;"><use href="/static/img/icons.svg#emergency"/></svg>
+      EMERGENCY CLINICAL DECISION SUPPORT
+    </span>
+  </div>
+
+  <!-- Primary Headline -->
+  <h1 style="font-size: clamp(2.4rem, 5.5vw, 3.75rem); font-weight: 800; line-height: 1.15; margin-bottom: var(--space-6); color: var(--ink); letter-spacing: -0.02em;">
+    Emergency Health Records<br>
+    <span style="color: var(--primary);">At The Speed of Sight</span>
+  </h1>
+
+  <!-- Scan Action Button -->
+  <div style="margin-top: var(--space-4);">
+    <a href="/patient/face-signin" class="btn btn--primary btn--lg" id="btn-hero-scan" style="min-width: 280px; font-size: 1.125rem; font-weight: 600; padding: 16px 36px; border-radius: var(--radius-pill); box-shadow: var(--shadow-md); display: inline-flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;">
+      <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#face-id"/></svg>
+      <span>Scan Face to Identify</span>
+    </a>
+  </div>
+
+</div>
+{% endblock %}

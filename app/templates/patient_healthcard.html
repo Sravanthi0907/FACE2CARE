@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Emergency Wallet Card{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/print.css" media="print">
+<style>
+  @media screen and (max-width: 580px) {
+    .wallet-card-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .wallet-card-front {
+      border-right: none !important;
+      border-bottom: 1px dashed #CBD5E1 !important;
+      padding-right: 0 !important;
+      padding-bottom: var(--space-4) !important;
+    }
+    .wallet-card-back {
+      padding-left: 0 !important;
+      padding-top: var(--space-3) !important;
+    }
+  }
+  @media print {
+    .site-footer, .top-bar, .sidebar, .bottom-nav, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+      padding: 0 !important;
+    }
+    .print-card-container {
+      border: 1px dashed #666 !important;
+      box-shadow: none !important;
+    }
+    .wallet-card-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .wallet-card-front {
+      border-right: 1px dashed #CBD5E1 !important;
+      border-bottom: none !important;
+    }
+  }
+</style>
+{% endblock %}
+
+
+
+{% block main %}
+<div class="page-container--narrow animate-fade-in" style="max-width: 720px;">
+
+  <!-- Header Controls (Hidden on print) -->
+  <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5);">
+    <div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0;">Printable Emergency Wallet Card</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">Foldable physical wallet card with real QR code for first responders</span>
+    </div>
+    <div style="display: flex; gap: var(--space-2);">
+      <button type="button" id="btn-print-card" class="btn btn--primary btn--sm">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#print"/></svg>
+        Print Card (A4 / Letter)
+      </button>
+    </div>
+  </div>
+
+  <!-- Physical Card Mockup with Cut Lines -->
+  <div style="text-align: center; margin-bottom: var(--space-3);" class="no-print">
+    <span style="font-size: 0.75rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em;">
+      ✂ Cut along the dotted perimeter lines and fold down the center
+    </span>
+  </div>
+
+  <!-- THE PHYSICAL WALLET CARD (Credit Card Sizing: 85.6mm x 53.98mm x 2) -->
+  <div class="print-card-container card" style="max-width: 620px; margin: 0 auto var(--space-6); padding: var(--space-4); border: 2px dashed #94A3B8; background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 16px rgba(0,0,0,0.06);">
+    
+    <div class="wallet-card-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: stretch;">
+      
+      <!-- CARD FRONT -->
+      <div class="wallet-card-front" style="border-right: 1px dashed #CBD5E1; padding-right: var(--space-3); display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <!-- Card Top Bar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0F766E; padding-bottom: 4px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <strong style="color: #0F766E; font-size: 0.875rem; letter-spacing: 0.05em;">FACE2CARE</strong>
+            </div>
+            <span style="font-size: 0.625rem; font-weight: 700; color: #DC2626; text-transform: uppercase;">EMERGENCY CARD</span>
+          </div>
+
+          <!-- Patient Identity -->
+          <div style="margin-bottom: 6px;">
+            <div id="card-name" style="font-size: 1.0625rem; font-weight: 800; color: #0F172A; line-height: 1.2;">Patient Name</div>
+            <div id="card-dob-gender" style="font-size: 0.6875rem; color: #475569;">DOB: — &bull; Gender: —</div>
+          </div>
+
+          <!-- Blood Group Giant & Allergies -->
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px; background: #F8FAFC; padding: 6px; border-radius: 6px;">
+            <div style="text-align: center; background: #0F172A; color: #fff; padding: 2px 8px; border-radius: 6px;">
+              <span style="font-size: 0.5rem; display: block; font-weight: 700;">BLOOD</span>
+              <span id="card-blood" style="font-size: 1.5rem; font-weight: 900; line-height: 1;">—</span>
+            </div>
+            <div style="flex: 1; font-size: 0.6875rem;">
+              <strong style="color: #DC2626; display: block; font-size: 0.625rem; text-transform: uppercase;">Severe Allergies:</strong>
+              <div id="card-allergies" style="font-weight: 600; color: #0F172A;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div style="border-top: 1px solid #E2E8F0; padding-top: 4px; font-size: 0.6875rem;">
+          <span style="color: #64748B;">Emergency Contact: </span>
+          <strong id="card-contact" style="color: #0F172A;">—</strong>
+        </div>
+      </div>
+
+      <!-- CARD BACK (QR Code & Scan Instructions) -->
+      <div class="wallet-card-back" style="padding-left: var(--space-1); display: flex; flex-direction: column; justify-content: space-between; text-align: center;">
+        
+        <div>
+          <div style="font-size: 0.6875rem; font-weight: 700; color: #0F766E; text-transform: uppercase; margin-bottom: 4px;">
+            SCAN FOR COMPLETE RECORD
+          </div>
+          <div style="font-size: 0.625rem; color: #64748B; margin-bottom: 6px;">
+            EMTs / First Responders point phone camera
+          </div>
+          
+          <!-- Live SVG QR Code Container -->
+          <div id="card-qr-container" style="display: inline-block; width: 110px; height: 110px; margin: 0 auto; background: #fff; border: 1px solid #E2E8F0; padding: 4px; border-radius: 6px;">
+            <div style="color: #64748B; font-size: 0.6875rem; padding-top: 36px;">Loading QR...</div>
+          </div>
+        </div>
+
+        <div style="font-size: 0.5625rem; color: #64748B; line-height: 1.3; border-top: 1px solid #E2E8F0; padding-top: 4px; margin-top: 4px;">
+          Decision-support only. Always verify patient identity before treatment.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import { patientApi } from '/static/js/api.js';
+import { escHtml, toastError } from '/static/js/ui.js';
+
+async function loadCard() {
+  try {
+    const pData = await patientApi.getProfile();
+    const u = pData.user || pData || {};
+    const p = pData.profile || pData || {};
+
+    document.getElementById('card-name').textContent = u.full_name || p.full_name || pData.full_name || 'Patient';
+    document.getElementById('card-dob-gender').textContent = `DOB: ${u.dob || pData.dob || '—'} • ${u.gender || pData.gender || '—'}`;
+    document.getElementById('card-blood').textContent = p.blood_group || pData.blood_group || 'Unknown';
+
+    const allergies = p.allergies || pData.allergies || [];
+    document.getElementById('card-allergies').textContent = allergies.length > 0 ? allergies.join(', ') : 'None Reported';
+
+    const contacts = p.emergency_contacts || pData.emergency_contacts || [];
+    if (contacts.length > 0) {
+      document.getElementById('card-contact').textContent = `${contacts[0].name} (${contacts[0].phone})`;
+    } else {
+      document.getElementById('card-contact').textContent = 'None on file';
+    }
+
+    // Load QR SVG
+    const qrData = await patientApi.getQrCard();
+    const qrContainer = document.getElementById('card-qr-container');
+    if (qrData.qr_svg && qrContainer) {
+      qrContainer.innerHTML = qrData.qr_svg;
+      const svg = qrContainer.querySelector('svg');
+      if (svg) {
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+      }
+    }
+  } catch (err) {
+    toastError(err.message || 'Failed to generate emergency card.');
+  }
+}
+
+document.getElementById('btn-print-card')?.addEventListener('click', () => {
+  window.print();
+});
+
+loadCard();
+{% endblock %}

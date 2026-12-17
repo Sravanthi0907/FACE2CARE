@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy & DPDP Act Compliance{% endblock %}
+
+{% block main %}
+<div class="info-container page-container--narrow animate-fade-in" style="max-width: 800px; margin: var(--space-6) auto; padding: 0 var(--space-2);">
+
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-2);">Privacy Policy &amp; Data Rights</h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0;">Compliance with Digital Personal Data Protection (DPDP) Act 2023 &amp; Healthcare Privacy Standards</p>
+  </div>
+
+  <div class="card" style="padding: var(--space-6); line-height: 1.6; font-size: 0.9375rem; color: var(--ink-2);">
+    
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: 0; margin-bottom: var(--space-2);">1. Data Minimization &amp; Biometric Ephemerality</h2>
+    <p>
+      FACE2CARE operates under strict data minimization principles. We do not store high-resolution facial photographs or video streams. Camera frames captured during registration are converted into 128-dimensional numerical vector embeddings and immediately erased from RAM. Only a single 160&times;160 pixel thumbnail is retained for clinical verification, accessible exclusively to authorized attending physicians.
+    </p>
+
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-4); margin-bottom: var(--space-2);">2. Encryption At Rest</h2>
+    <p>
+      Biometric vectors are encrypted using AES-128 CBC HMAC via Fernet symmetric cryptography. Losing or modifying the server encryption key renders all stored biometric data cryptographically unreadable. Full Aadhaar numbers are never stored in plaintext or database columns; they are transformed via a one-way salted HMAC-SHA256 digest.
+    </p>
+
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-4); margin-bottom: var(--space-2);">3. Complete Patient Access Transparency</h2>
+    <p>
+      Every single instance of a doctor or hospital staff accessing a patient's emergency profile is logged in an append-only, tamper-evident audit database. Patients have the uninhibited right to view their complete access history at any time, including the timestamp, doctor name, hospital, and stated clinical reason.
+    </p>
+
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-4); margin-bottom: var(--space-2);">4. Right to Erasure &amp; Portability</h2>
+    <p>
+      Under DPDP Act 2023 principles, patients maintain complete sovereignty over their data:
+    </p>
+    <ul style="padding-left: var(--space-4);">
+      <li><strong>Biometric Erasure:</strong> Patients can delete their facial template with a single click, instantly removing them from the emergency facial search gallery.</li>
+      <li><strong>Data Portability:</strong> Patients can export their complete health record and audit log in structured JSON format at any time.</li>
+      <li><strong>Account Deletion:</strong> Full account termination purges all associated personal entries from active databases.</li>
+    </ul>
+
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: center;">
+      <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

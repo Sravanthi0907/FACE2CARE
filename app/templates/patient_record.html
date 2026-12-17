@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}My Medical Record{% endblock %}
+
+{% block main %}
+<style>
+  #rec-entries-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  #rec-entries-list::-webkit-scrollbar-track {
+    background: var(--surface-2);
+    border-radius: 4px;
+  }
+  #rec-entries-list::-webkit-scrollbar-thumb {
+    background: var(--line-strong, #CBD5E1);
+    border-radius: 4px;
+  }
+  #rec-entries-list::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-3);
+  }
+</style>
+
+<div class="patient-record-container page-container animate-fade-in">
+
+  <div style="margin-bottom: var(--space-4);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0 0 4px 0;">My Medical Record</h1>
+    <span style="font-size: 0.8125rem; color: var(--ink-2);">Read-only view of your official clinical chart and physician notes</span>
+  </div>
+
+  <!-- Medical Overview Card -->
+  <div class="card" style="padding: var(--space-5); margin-bottom: var(--space-5);">
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3);">
+      Critical Medical Parameters
+    </h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4);">
+      <div>
+        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-3); font-weight: 600;">Blood Group</span>
+        <div id="rec-blood-group" style="font-size: 1.5rem; font-weight: 800; color: var(--danger);">—</div>
+      </div>
+      <div>
+        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-3); font-weight: 600;">Severe Allergies</span>
+        <div id="rec-allergies" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;">—</div>
+      </div>
+      <div>
+        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-3); font-weight: 600;">Chronic Conditions</span>
+        <div id="rec-conditions" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinical Entries Feed with Scrollable Container -->
+  <div class="card" style="padding: var(--space-5); margin-bottom: var(--space-5);">
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-4);">
+      Physician Progress Notes &amp; Vitals History
+    </h2>
+    <div id="rec-entries-list" style="max-height: 520px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: var(--space-3);">
+      <div style="color: var(--ink-3); font-size: 0.875rem;">Loading clinical history...</div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/patient_record.js';
+{% endblock %}

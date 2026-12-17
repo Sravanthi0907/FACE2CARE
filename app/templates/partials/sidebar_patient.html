@@ -1,0 +1,36 @@
+{# Shared Centralized Patient Portal Sidebar #}
+<div class="sidebar__brand-heading">
+  <span class="badge badge--neutral" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+    Patient Portal
+  </span>
+</div>
+
+<nav class="sidebar__nav" aria-label="Patient Portal Navigation">
+  <a href="/patient/" class="nav-item {% if request.path == '/patient/' %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#heart"/></svg>
+    <span>Dashboard</span>
+  </a>
+  <a href="/patient/record" class="nav-item {% if request.path == '/patient/record' %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#clipboard"/></svg>
+    <span>Medical Records</span>
+  </a>
+  <a href="/patient/reminders" class="nav-item {% if request.path == '/patient/reminders' %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#pill"/></svg>
+    <span>Medication Reminders</span>
+  </a>
+  <a href="/patient/health-card" class="nav-item {% if request.path in ['/patient/health-card', '/patient/healthcard'] %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#qr"/></svg>
+    <span>QR Emergency Card</span>
+  </a>
+  <a href="/patient/profile" class="nav-item {% if request.path == '/patient/profile' %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#person"/></svg>
+    <span>My Profile</span>
+  </a>
+</nav>
+
+<div class="sidebar__footer" style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--line);">
+  <a href="/logout" class="nav-item nav-item--logout logout-btn" style="color: var(--danger);">
+    <svg width="18" height="18" aria-hidden="true"><use href="/static/img/icons.svg#lock"/></svg>
+    <span>Sign Out</span>
+  </a>
+</div>

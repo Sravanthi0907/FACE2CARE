@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Patient Directory{% endblock %}
+
+{% block main %}
+<div class="patients-directory-container page-container animate-fade-in">
+
+  <!-- Patient Directory Search Card (Full Width) -->
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+      <svg width="22" height="22" style="color: var(--primary);"><use href="/static/img/icons.svg#search"/></svg>
+      Patient Directory Search
+    </h1>
+    
+    <div style="position: relative; margin-bottom: var(--space-4);">
+      <input type="search" id="input-directory-search" class="form-input" placeholder="Search by patient name, phone, or Aadhaar last 4..." autocomplete="off" autofocus style="font-size: 1rem; padding: 12px 16px;">
+    </div>
+
+    <div id="search-results-box" style="min-height: 120px;">
+      <div id="search-placeholder" style="color: var(--ink-3); font-size: 0.875rem; text-align: center; padding: var(--space-6) 0;">
+        Type at least 2 characters to search enrolled patients.
+      </div>
+      <div id="search-results-list" hidden style="display: flex; flex-direction: column; gap: var(--space-2);"></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/doctor_patients.js';
+{% endblock %}

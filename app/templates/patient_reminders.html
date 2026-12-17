@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% block title %}Medication Reminders{% endblock %}
+
+{% block head_extra %}
+<style>
+  #alarm-days-container {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    box-sizing: border-box !important;
+  }
+  .day-pill {
+    width: 100% !important;
+    max-width: 44px !important;
+    aspect-ratio: 1 / 1 !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 700 !important;
+    font-size: clamp(0.75rem, 2.8vw, 0.875rem) !important;
+    border: 1.5px solid var(--line) !important;
+    background: var(--surface-2) !important;
+    color: var(--ink-2) !important;
+    cursor: pointer !important;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  .day-pill:hover {
+    border-color: var(--primary) !important;
+    transform: translateY(-1px);
+  }
+  .day-pill.selected {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35) !important;
+  }
+  .alarm-quick-presets {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 10px !important;
+  }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="page-container animate-fade-in" style="max-width: 860px; padding-top: var(--space-2);">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0 0 4px 0;">Medication Reminders</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">
+        Optional: Set personal reminders for daily dose and alarm schedules. Setting reminders is entirely voluntary.
+      </span>
+    </div>
+    <button type="button" id="btn-add-reminder" class="btn btn--primary btn--sm">
+      <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#plus"/></svg>
+      Add Medication Reminder
+    </button>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: var(--space-5); border-radius: var(--radius-card);">
+    <div id="reminders-list-container">
+      <div style="padding: var(--space-6); text-align: center; color: var(--ink-3);">
+        Loading reminders...
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import { patientApi } from '/static/js/api.js';
+import { escHtml, showDialog, toastError, toastSuccess } from '/static/js/ui.js';
+
+function formatScheduleTime(timeStr) {
+  if (!timeStr) return '';
+  const parts = timeStr.split(':');
+  if (parts.length < 2) return timeStr;
+  let hour = parseInt(parts[0], 10);
+  const min = parts[1];
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  hour = hour % 12;
+  if (hour === 0) hour = 12;
+  return `${hour}:${min} ${ampm}`;
+}
+
+async function loadReminders() {
+  const container = document.getElementById('reminders-list-container');
+  try {
+    const res = await patientApi.getReminders();
+    const list = res.reminders || [];
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div style="padding: var(--space-8) var(--space-4); text-align: center; color: var(--ink-2);">
+          <svg width="40" height="40" style="color: var(--primary); margin-bottom: var(--space-2);"><use href="/static/img/icons.svg#pill"/></svg>
+          <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--ink); margin-bottom: 4px;">No Reminders Set</h3>
+          <p style="font-size: 0.875rem; color: var(--ink-3); margin: 0;">Adding a reminder is purely optional. If you wish to set one, click "Add Medication Reminder" above.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = list.map(m => {
+      const timesArr = Array.isArray(m.times) && m.times.length > 0 ? m.times : (m.time_of_day ? [m.time_of_day] : []);
+      const formattedTimes = timesArr.map(formatScheduleTime).join(', ') || 'Scheduled';
+      const daysArr = Array.isArray(m.days) && m.days.length > 0 ? m.days : [];
+      let daysDisplay = 'Every day';
+      if (daysArr.length > 0 && daysArr.length < 7) {
+        daysDisplay = daysArr.join(', ');
+      }
+
+      return `
+        <div style="padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);">
+          <div>
+            <strong style="color: var(--ink); font-size: 1.0625rem; display: block;">${escHtml(m.medicine || m.drug_name || m.name)}</strong>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--ink-2); margin-top: 4px;">
+              <span style="display: inline-flex; align-items: center; gap: 4px; color: var(--primary); font-weight: 600;">
+                <svg width="15" height="15" aria-hidden="true"><use href="/static/img/icons.svg#clock"/></svg>
+                ${escHtml(formattedTimes)}
+              </span>
+              <span style="color: var(--line-2);">&bull;</span>
+              <span class="badge badge--neutral" style="font-size: 0.75rem; font-weight: 600;">${escHtml(daysDisplay)}</span>
+              ${m.instructions ? `<span style="color: var(--line-2);">&bull;</span><span style="font-style: italic; color: var(--ink-3); font-size: 0.8125rem;">"${escHtml(m.instructions)}"</span>` : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm del-reminder-btn" data-id="${m.id}" style="color: var(--danger);" title="Delete reminder">
+            <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#trash"/></svg> Delete
+          </button>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = `<div style="padding: var(--space-6); text-align: center; color: var(--danger);">Failed to load reminders.</div>`;
+  }
+}
+
+document.getElementById('btn-add-reminder')?.addEventListener('click', () => {
+  showDialog({
+    title: 'Add Medication Reminder',
+    body: `
+      <div style="font-size: 0.8125rem; color: var(--ink-2); margin-bottom: var(--space-4); background: var(--surface-2); padding: 10px 14px; border-radius: var(--radius-btn); line-height: 1.4;">
+        Adding a reminder is purely on your own interest and voluntary. If you choose to set an alert, please fill in all the details below.
+      </div>
+      <div class="form-group" style="margin-bottom: var(--space-3);">
+        <label class="form-label" for="rem-med-name">Medicine Name <span style="color: var(--danger); font-weight: 700;">*</span></label>
+        <input type="text" id="rem-med-name" class="form-input" placeholder="e.g. Paracetamol, Metformin" required autofocus>
+      </div>
+      <div class="form-group" style="margin-bottom: var(--space-4);">
+        <label class="form-label" for="rem-alarm-time">
+          <svg width="14" height="14" style="vertical-align: -2px; margin-right: 4px; color: var(--primary);"><use href="/static/img/icons.svg#clock"/></svg>
+          Alarm Time <span style="color: var(--danger); font-weight: 700;">*</span>
+        </label>
+        <input type="time" id="rem-alarm-time" class="form-input" value="08:00" style="font-size: 1.125rem; font-weight: 700; font-family: var(--font-mono); padding: 8px 12px; width: 100%; box-sizing: border-box;" required>
+      </div>
+      <div class="form-group" style="margin-bottom: var(--space-4);">
+        <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Schedule Days <span style="color: var(--danger); font-weight: 700;">*</span></span>
+          <span style="font-size: 0.75rem; font-weight: 400; color: var(--ink-3);">Select repeating days</span>
+        </label>
+        <div id="alarm-days-container">
+          <button type="button" class="day-pill selected" data-day="Mon" title="Monday">M</button>
+          <button type="button" class="day-pill selected" data-day="Tue" title="Tuesday">T</button>
+          <button type="button" class="day-pill selected" data-day="Wed" title="Wednesday">W</button>
+          <button type="button" class="day-pill selected" data-day="Thu" title="Thursday">T</button>
+          <button type="button" class="day-pill selected" data-day="Fri" title="Friday">F</button>
+          <button type="button" class="day-pill selected" data-day="Sat" title="Saturday">S</button>
+          <button type="button" class="day-pill selected" data-day="Sun" title="Sunday">S</button>
+        </div>
+        <div class="alarm-quick-presets">
+          <button type="button" id="btn-quick-everyday" class="btn btn--ghost btn--xs" style="padding: 4px 10px; font-size: 0.75rem;">Every day</button>
+          <button type="button" id="btn-quick-weekdays" class="btn btn--ghost btn--xs" style="padding: 4px 10px; font-size: 0.75rem;">Weekdays</button>
+          <button type="button" id="btn-quick-weekends" class="btn btn--ghost btn--xs" style="padding: 4px 10px; font-size: 0.75rem;">Weekends</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="rem-med-inst">Instructions (Optional)</label>
+        <input type="text" id="rem-med-inst" class="form-input" placeholder="e.g. Take with water after breakfast">
+      </div>
+    `,
+    actions: [
+      { id: 'cancel', label: 'Cancel', className: 'btn--ghost' },
+      {
+        id: 'save',
+        label: 'Save Reminder',
+        className: 'btn--primary',
+        handler: async () => {
+          const med = document.getElementById('rem-med-name')?.value.trim();
+          const time = document.getElementById('rem-alarm-time')?.value.trim();
+          const inst = document.getElementById('rem-med-inst')?.value.trim();
+
+          const dayBtns = document.querySelectorAll('#alarm-days-container .day-pill.selected');
+          const selectedDays = Array.from(dayBtns).map(b => b.dataset.day);
+
+          if (!med) {
+            toastError('Please enter the medicine name.');
+            return;
+          }
+          if (!time) {
+            toastError('Please specify the alarm time.');
+            return;
+          }
+          if (selectedDays.length === 0) {
+            toastError('Please select at least one day for the reminder.');
+            return;
+          }
+
+          try {
+            await patientApi.createReminder({
+              medicine: med,
+              times: [time],
+              days: selectedDays,
+              instructions: inst
+            });
+            toastSuccess('Medication reminder set successfully.');
+            loadReminders();
+          } catch (err) {
+            toastError(err.message || 'Failed to save reminder.');
+          }
+        }
+      }
+    ]
+  });
+
+  // Setup day picker toggle handlers inside the opened dialog
+  setTimeout(() => {
+    const container = document.getElementById('alarm-days-container');
+    if (!container) return;
+
+    container.querySelectorAll('.day-pill').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        btn.classList.toggle('selected');
+      });
+    });
+
+    document.getElementById('btn-quick-everyday')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      container.querySelectorAll('.day-pill').forEach(b => b.classList.add('selected'));
+    });
+
+    document.getElementById('btn-quick-weekdays')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      container.querySelectorAll('.day-pill').forEach(b => {
+        const d = b.dataset.day;
+        if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(d)) {
+          b.classList.add('selected');
+        } else {
+          b.classList.remove('selected');
+        }
+      });
+    });
+
+    document.getElementById('btn-quick-weekends')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      container.querySelectorAll('.day-pill').forEach(b => {
+        const d = b.dataset.day;
+        if (['Sat', 'Sun'].includes(d)) {
+          b.classList.add('selected');
+        } else {
+          b.classList.remove('selected');
+        }
+      });
+    });
+  }, 50);
+});
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.del-reminder-btn');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  if (confirm('Delete this medication reminder?')) {
+    try {
+      await patientApi.deleteReminder(id);
+      toastSuccess('Reminder removed.');
+      loadReminders();
+    } catch (err) {
+      toastError(err.message || 'Deletion failed.');
+    }
+  }
+});
+
+loadReminders();
+{% endblock %}

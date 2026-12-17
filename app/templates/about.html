@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}System Specifications & Architecture{% endblock %}
+
+{% block main %}
+<div class="info-container page-container animate-fade-in" style="max-width: 900px; margin: var(--space-6) auto; padding: 0 var(--space-2);">
+
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+    <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
+      <div style="width: 44px; height: 44px; border-radius: var(--radius-btn); background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#shield"/></svg>
+      </div>
+      <div>
+        <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0;">FACE2CARE Specifications</h1>
+        <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0;">Emergency Trauma Department Face-Recognition Clinical Decision Support</p>
+      </div>
+    </div>
+
+    <p style="font-size: 0.9375rem; color: var(--ink-2); line-height: 1.6;">
+      FACE2CARE is an edge-first emergency medical identification system engineered to recover critical patient health data during the trauma "golden hour". It runs 100% locally on standard hospital workstations and mobile devices without requiring cloud connectivity, external APIs, or proprietary biometric infrastructure.
+    </p>
+  </div>
+
+  <!-- Deep Architecture Breakdown -->
+  <div class="grid-2-equal" style="margin-bottom: var(--space-6);">
+    
+    <!-- Computer Vision Engine -->
+    <div class="card" style="padding: var(--space-5);">
+      <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+        <svg width="20" height="20" style="color: var(--primary);"><use href="/static/img/icons.svg#camera"/></svg>
+        Computer Vision &amp; Deep Learning
+      </h2>
+      <ul style="font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; padding-left: var(--space-4); margin: 0;">
+        <li><strong>Face Detector:</strong> Pretrained <code>YuNet</code> CNN (ONNX format, OpenCV Zoo 2023mar). 6-pass detection strategy across scales 640px to 1024px with brightness equalization.</li>
+        <li><strong>Face Embedder:</strong> Pretrained <code>SFace</code> CNN (ONNX format, OpenCV Zoo 2021dec). Extracts 128-dimensional L2-normalized deep feature vectors.</li>
+        <li><strong>Liveness Verification:</strong> Passive 2D FFT spectral frequency analysis + active head-turn challenge prevents printed photo and screen replay attacks.</li>
+        <li><strong>Latency:</strong> Typical inference &lt; 500ms; end-to-end trauma bay scan &lt; 3.0s on standard CPU hardware.</li>
+      </ul>
+    </div>
+
+    <!-- Security & Encryption -->
+    <div class="card" style="padding: var(--space-5);">
+      <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+        <svg width="20" height="20" style="color: var(--primary);"><use href="/static/img/icons.svg#lock"/></svg>
+        Data Protection &amp; Cryptography
+      </h2>
+      <ul style="font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; padding-left: var(--space-4); margin: 0;">
+        <li><strong>Biometric Storage:</strong> All 128-d face templates are encrypted at rest with AES-128 CBC HMAC (Fernet key). Raw enrolment photos are permanently destroyed.</li>
+        <li><strong>Aadhaar Redaction:</strong> Aadhaar numbers are hashed via HMAC-SHA256 with a unique server pepper. Only the last 4 digits are stored for verification.</li>
+        <li><strong>Append-Only Audit Log:</strong> SQLite DB triggers enforce absolute immutability. No user or administrator can update or delete audit records.</li>
+        <li><strong>No Cloud Leakage:</strong> No Firebase, Supabase, Google Analytics, or remote CDNs. All fonts and SVG assets are self-hosted.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Clinical Decision Support Policy -->
+  <div class="card" style="padding: var(--space-5); border: 1px solid var(--line); margin-bottom: var(--space-6);">
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-2); display: flex; align-items: center; gap: var(--space-2);">
+      <svg width="20" height="20" style="color: var(--warning);"><use href="/static/img/icons.svg#alert-triangle"/></svg>
+      Clinical Decision Support Standard
+    </h2>
+    <p style="font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; margin-bottom: var(--space-3);">
+      FACE2CARE is designed as an emergency clinical decision-support tool. Because facial edema, trauma, burns, and lighting conditions can affect biometric matching, clinicians must verify identity through secondary clinical indicators (wristbands, patient belongings, relative confirmation) prior to irreversible medical interventions (such as blood transfusion or high-risk pharmacotherapy).
+    </p>
+    <div style="font-size: 0.8125rem; color: var(--ink-3); font-weight: 500;">
+      Match Tiers: Strong Match (&gt;0.48 cosine similarity) &bull; Possible Match (&gt;0.36) &bull; Ambiguous (&Delta; &lt; 0.05 between top candidates) &bull; No Match.
+    </div>
+  </div>
+
+  <div style="text-align: center;">
+    <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
+  </div>
+
+</div>
+{% endblock %}

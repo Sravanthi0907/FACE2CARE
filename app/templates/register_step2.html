@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Register — Step 2 of 3 (Medical Profile){% endblock %}
+
+{% block main %}
+<div class="auth-container page-container page-container--narrow py-6 animate-fade-in">
+
+  <!-- Step Progress Indicator -->
+  <div class="flex items-center justify-between mb-6 bg-surface py-3 px-5 rounded-full border border-line shadow-sm">
+    <div class="flex items-center gap-2">
+      <span
+        class="badge badge--success w-6 h-6 rounded-full flex items-center justify-center p-0 font-extrabold text-xs">✓</span>
+      <span class="text-xs font-semibold text-secondary">Account</span>
+    </div>
+    <div class="flex-1 h-0.5 bg-forest mx-3"></div>
+    <div class="flex items-center gap-2">
+      <span
+        class="badge badge--strong w-6 h-6 rounded-full flex items-center justify-center p-0 font-extrabold text-xs">2</span>
+      <span class="font-bold text-xs text-forest">Medical</span>
+    </div>
+    <div class="flex-1 h-0.5 bg-line mx-3"></div>
+    <div class="flex items-center gap-2 opacity-50">
+      <span
+        class="badge badge--neutral w-6 h-6 rounded-full flex items-center justify-center p-0 font-bold text-xs">3</span>
+      <span class="text-xs font-semibold">Face</span>
+    </div>
+  </div>
+
+  <div class="card p-6 md:p-8">
+    <span class="eyebrow block mb-1">Clinical Triage &bull; Step 2</span>
+    <h1 class="page-title text-2xl md:text-3xl font-extrabold text-primary mb-1">Emergency Medical Summary</h1>
+    <p class="page-subtitle text-xs md:text-sm text-secondary mb-6">
+      Enter critical medical parameters retrieved by trauma teams when minutes count.
+    </p>
+
+    <form id="form-step2" novalidate>
+      <!-- Blood Group Selection -->
+      <div class="form-group mb-5">
+        <label class="form-label flex justify-between items-center" for="select-blood-group">
+          <span>Blood Group</span>
+          <span class="text-xs text-danger font-bold">* Crucial for Transfusion</span>
+        </label>
+        <select id="select-blood-group" name="blood_group" class="form-select text-base font-bold font-display"
+          required>
+          <option value="Unknown">Unknown / Not sure</option>
+          <option value="A+">A Positive (A+)</option>
+          <option value="A-">A Negative (A-)</option>
+          <option value="B+">B Positive (B+)</option>
+          <option value="B-">B Negative (B-)</option>
+          <option value="AB+">AB Positive (AB+)</option>
+          <option value="AB-">AB Negative (AB-)</option>
+          <option value="O+">O Positive (O+)</option>
+          <option value="O-">O Negative (O-)</option>
+        </select>
+        <span class="form-helper text-xs text-muted mt-1 block">Confirmed blood group for acute emergency blood
+          transfusions.</span>
+      </div>
+
+      <!-- Drug Allergies -->
+      <div class="form-group mb-5">
+        <label class="form-label flex justify-between items-center" for="tag-allergies">
+          <span>Severe Drug Allergies</span>
+          <span class="text-xs text-danger font-bold">High Risk</span>
+        </label>
+        <div id="tag-allergies" class="tag-input-container"></div>
+        <span class="form-helper text-xs text-muted mt-1 block">Type allergy (e.g. Penicillin, Sulfa, Aspirin) and click
+          Add or press Enter.</span>
+      </div>
+
+      <!-- Critical Chronic Conditions -->
+      <div class="form-group mb-5">
+        <label class="form-label" for="tag-conditions">Critical Medical Conditions &amp; Implants</label>
+        <div id="tag-conditions" class="tag-input-container"></div>
+        <span class="form-helper text-xs text-muted mt-1 block">e.g. Type 1 Diabetes, Severe Asthma, Epilepsy,
+          Pacemaker.</span>
+      </div>
+
+      <!-- Current Medications -->
+      <div class="form-group mb-5">
+        <label class="form-label" for="tag-medications">Current Regular Medications</label>
+        <div id="tag-medications" class="tag-input-container"></div>
+        <span class="form-helper text-xs text-muted mt-1 block">e.g. Insulin, Warfarin, Metoprolol.</span>
+      </div>
+
+      <!-- Primary Emergency Contact Group (Tint Tile) -->
+      <div class="bento-tile bento-tile--tint p-5 mb-5 rounded-2xl">
+        <h3 class="text-base font-bold text-primary mb-3 flex items-center gap-2">
+          <svg width="18" height="18" class="text-forest" aria-hidden="true">
+            <use href="/static/img/icons.svg#phone" />
+          </svg>
+          <span>Primary Emergency Contact</span>
+        </h3>
+
+        <div class="grid-2-equal mb-4">
+          <div class="form-group mb-0">
+            <label class="form-label text-xs" for="input-ec-name">Contact Full Name</label>
+            <input type="text" id="input-ec-name" name="ec_name" class="form-input" placeholder="e.g. Maya Sen"
+              required>
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label text-xs" for="input-ec-relation">Relationship</label>
+            <input type="text" id="input-ec-relation" name="ec_relation" class="form-input"
+              placeholder="e.g. Spouse / Mother / Friend" required>
+          </div>
+        </div>
+
+        <div class="form-group mb-0">
+          <label class="form-label text-xs" for="input-ec-phone">Contact Phone Number</label>
+          <input type="tel" id="input-ec-phone" name="ec_phone" class="form-input" placeholder="10-digit mobile"
+            maxlength="10" required>
+        </div>
+      </div>
+
+      <!-- QR Health Card Permission Toggle Row -->
+      <div class="p-4 mb-6 bg-surface-2 border border-line rounded-xl">
+        <label class="flex items-start gap-3 cursor-pointer text-sm">
+          <input type="checkbox" id="check-qr-enabled" name="allow_qr_card" class="mt-1 w-4 h-4 checkbox-custom"
+            checked>
+          <span>
+            <strong class="text-primary font-bold">Enable Wallet QR Health Card</strong><br>
+            <span class="text-secondary text-xs">Generates a physical wallet card with an emergency QR code for
+              paramedics and first responders.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="flex gap-3">
+        <a href="/register" class="btn btn--secondary btn--lg flex-1">&larr; Back</a>
+        <button type="submit" id="btn-next-step2" class="btn btn--primary btn--lg flex-2 font-bold">
+          <span>Proceed to Face Enrolment</span>
+          <span class="ml-1">&rarr;</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/register.js';
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Emergency Doctor Login{% endblock %}
+
+{% block main %}
+<div class="auth-container page-container--auth animate-fade-in">
+
+  <div class="card" style="padding: var(--space-6); border: 1px solid var(--line);">
+    <div style="text-align: center; margin-bottom: var(--space-5);">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(13, 148, 136, 0.1); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-2);">
+        <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#emergency"/></svg>
+      </div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1);">Doctor Portal Login</h1>
+      <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0;">Authorized clinicians and emergency trauma officers only.</p>
+    </div>
+
+    <!-- Step 1: Doctor Username -->
+    <form id="form-doctor-check" novalidate>
+      <input type="hidden" id="login-portal" value="doctor">
+      <div class="form-group">
+        <label class="form-label" for="input-doctor-username">Doctor Username or Phone</label>
+        <input type="text" id="input-doctor-username" name="username" class="form-input" placeholder="Enter doctor username or 10-digit phone" required autofocus autocomplete="username">
+        <span class="form-helper">Enter your registered doctor username or phone number.</span>
+      </div>
+
+      <button type="submit" id="btn-doctor-check" class="btn btn--primary btn--block btn--lg">
+        Verify Doctor Account &rarr;
+      </button>
+    </form>
+
+    <!-- Step 2: Verification (PIN or Face) -->
+    <div id="section-doctor-verify" hidden style="margin-top: var(--space-4);">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); background: var(--surface-2); border-radius: var(--radius-btn); margin-bottom: var(--space-4);">
+        <div style="font-size: 0.875rem;">
+          Doctor: <strong id="display-doctor-user" style="color: var(--primary);"></strong>
+        </div>
+        <button type="button" id="btn-doctor-change-user" class="btn btn--ghost btn--sm" style="font-size: 0.75rem;">Change</button>
+      </div>
+
+      <!-- Mode Selector -->
+      <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-4);">
+        <button type="button" id="btn-doctor-mode-pin" class="btn btn--secondary btn--sm" style="flex: 1; border-color: var(--primary); color: var(--primary); font-weight: 600;">
+          <svg width="16" height="16"><use href="/static/img/icons.svg#key"/></svg> 6-Digit PIN
+        </button>
+        <button type="button" id="btn-doctor-mode-face" class="btn btn--ghost btn--sm" style="flex: 1;">
+          <svg width="16" height="16"><use href="/static/img/icons.svg#camera"/></svg> Live Face Sign-In
+        </button>
+      </div>
+
+      <!-- Option 1: PIN Form -->
+      <div id="box-doctor-pin">
+        <form id="form-doctor-pin" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="input-doctor-pin">6-Digit Doctor Security PIN</label>
+            <input type="password" id="input-doctor-pin" name="pin" class="form-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="••••••" required style="font-family: var(--font-mono); font-size: 1.5rem; letter-spacing: 0.25em; text-align: center;">
+            <span class="form-helper">Enter your authorized clinical access PIN.</span>
+          </div>
+
+          <button type="submit" id="btn-doctor-submit-pin" class="btn btn--primary btn--block btn--lg">
+            Authenticate &amp; Enter Trauma Bay
+          </button>
+        </form>
+      </div>
+
+      <!-- Option 2: Live Face Verification Box -->
+      <div id="box-doctor-face" hidden>
+        <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-3);">
+          <video id="login-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);"></video>
+          <canvas id="login-canvas" hidden></canvas>
+          <div id="login-face-overlay" style="position: absolute; inset: 0; pointer-events: none; border: 2px dashed rgba(255,255,255,0.4); border-radius: 50%; margin: 10%;"></div>
+          <div id="login-hint-bar" style="position: absolute; bottom: 8px; left: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.8125rem; text-align: center; padding: 6px; border-radius: var(--radius-btn);">
+            Position your face inside the oval
+          </div>
+        </div>
+
+        <div style="display: flex; gap: var(--space-2);">
+          <button type="button" id="btn-start-camera" class="btn btn--secondary btn--block">
+            <svg width="18" height="18"><use href="/static/img/icons.svg#camera"/></svg> Start Camera
+          </button>
+          <button type="button" id="btn-capture-face" class="btn btn--primary btn--block" disabled>
+            Verify Face
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Notice -->
+    <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 0.8125rem;">
+      <a href="/register?role=doctor" style="color: var(--primary); font-weight: 600;">Register as Doctor &rarr;</a>
+      <a href="/signin" style="color: var(--ink-3);">Switch Portal</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/signin_doctor.js';
+{% endblock %}
+

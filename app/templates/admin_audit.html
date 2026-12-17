@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}System Audit Log{% endblock %}
+
+
+
+{% block main %}
+<div id="audit-panel" class="page-container animate-fade-in">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0;">Append-Only Audit Log</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">Protected by SQLite database triggers prohibiting updates or deletion</span>
+    </div>
+    <div style="display: flex; gap: var(--space-2);">
+      <button type="button" id="btn-export-audit" class="btn btn--secondary btn--sm">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#file"/></svg> Export Audit Log
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="card" style="padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;">
+    <div style="flex: 1; min-width: 200px;">
+      <input type="search" id="input-audit-search" class="form-input" placeholder="Filter by action, user ID, or reason...">
+    </div>
+    <div>
+      <select id="select-audit-action" class="form-select" style="min-width: 180px;">
+        <option value="">All Actions</option>
+        <option value="er_scan">ER Scans</option>
+        <option value="record_view">Record Views</option>
+        <option value="LOGIN">Logins</option>
+        <option value="REGISTER">Registrations</option>
+        <option value="APPROVE_DOCTOR">Approvals</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Audit Table -->
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: var(--space-5);">
+    <table class="table" style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2);">
+        <tr>
+          <th style="padding: var(--space-3) var(--space-4);">Timestamp</th>
+          <th style="padding: var(--space-3) var(--space-4);">Action</th>
+          <th style="padding: var(--space-3) var(--space-4);">Actor</th>
+          <th style="padding: var(--space-3) var(--space-4);">Patient ID</th>
+          <th style="padding: var(--space-3) var(--space-4);">Clinical Reason / Details</th>
+          <th style="padding: var(--space-3) var(--space-4);">IP Address</th>
+        </tr>
+      </thead>
+      <tbody id="audit-tbody">
+        <tr>
+          <td colspan="6" style="padding: var(--space-6); text-align: center; color: var(--ink-3);">
+            Loading audit events...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/admin.js';
+{% endblock %}

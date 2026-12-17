@@ -1,0 +1,675 @@
+/* components.css — Buttons, Inputs, Cards, Critical Strip, Badges, Modals, Toasts */
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 42px;
+    padding: 0 var(--space-4);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: var(--radius-btn);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none !important;
+    background: transparent;
+    color: var(--ink);
+    transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+    text-decoration: none !important;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Primary Button */
+.btn--primary {
+    background: var(--primary);
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: var(--shadow-card);
+}
+
+/* Secondary Button */
+.btn--secondary {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--ink-3);
+    color: var(--ink) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Danger Button */
+.btn--danger {
+    background: var(--danger);
+    color: #FFFFFF !important;
+    border: 1px solid var(--danger);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--danger:hover:not(:disabled) {
+    background: var(--danger-hover);
+    border-color: var(--danger-hover);
+    box-shadow: var(--shadow-card);
+}
+
+/* Ghost Button */
+.btn--ghost {
+    background: transparent;
+    color: var(--ink-2) !important;
+}
+
+.btn--ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--ink) !important;
+}
+
+/* Icon-only Button */
+.btn--icon {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 180ms ease;
+}
+
+.btn--icon:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--primary);
+    border-color: var(--primary-border);
+    transform: translateY(-1px);
+}
+
+.btn--lg {
+    min-height: 50px;
+    padding: 0 var(--space-6);
+    font-size: 1rem;
+    border-radius: 12px;
+}
+
+.btn--sm {
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    font-size: 0.8125rem;
+    border-radius: 8px;
+}
+
+.btn--block {
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .btn {
+        min-height: 46px;
+        font-size: 0.9375rem;
+    }
+
+    .btn--sm {
+        min-height: 40px;
+    }
+}
+
+/* ── Form Inputs ─────────────────────────────────────────────────────── */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-4);
+    width: 100%;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-input);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    background-color: var(--surface);
+}
+
+.form-textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.form-helper {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    margin-top: 4px;
+}
+
+/* ── Modern Cards & Bento Grid ───────────────────────────────────────── */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-card);
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+    border-color: var(--line-strong);
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-5);
+}
+
+.bento-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-bento);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-bento);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.bento-card--primary {
+    border-color: var(--primary-border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--primary-soft) 100%);
+}
+
+.bento-card--danger {
+    border-color: var(--danger-border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--danger-soft) 100%);
+}
+
+/* ── Segmented Control / Pill Switch ─────────────────────────────────── */
+.segmented-switch {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 3px;
+    gap: 2px;
+}
+
+.segmented-switch__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: all 180ms ease;
+    user-select: none;
+}
+
+.segmented-switch__btn:hover {
+    color: var(--ink);
+}
+
+.segmented-switch__btn.active {
+    background-color: var(--surface);
+    color: var(--primary);
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ── Circular Metric Gauge ───────────────────────────────────────────── */
+.metric-gauge {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric-gauge svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.metric-gauge circle {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.metric-gauge__track {
+    stroke: var(--surface-2);
+}
+
+.metric-gauge__val {
+    stroke: var(--primary);
+    transition: stroke-dashoffset 800ms ease;
+}
+
+.metric-gauge__val--success {
+    stroke: var(--success);
+}
+
+.metric-gauge__val--warning {
+    stroke: var(--warning);
+}
+
+.metric-gauge__label {
+    position: absolute;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--ink);
+    font-family: var(--font-display);
+}
+
+@media (max-width: 640px) {
+    .card {
+        padding: var(--space-4);
+        border-radius: 14px;
+    }
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+}
+
+.card__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+}
+
+/* ── Status Badges ───────────────────────────────────────────────────── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 3px var(--space-2);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge--strong,
+.badge--success,
+.badge--approved {
+    background-color: var(--success-soft);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+}
+
+.badge--danger,
+.badge--rejected {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+}
+
+.badge--warning,
+.badge--possible,
+.badge--pending {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+    border: 1px solid var(--warning-border);
+}
+
+.badge--ambiguous {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+    border: 1px dashed var(--warning);
+}
+
+.badge--neutral,
+.badge--no-match {
+    background-color: var(--surface-2);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+}
+
+.badge--dual-role {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+}
+
+/* ── The Signature Critical Strip ────────────────────────────────────── */
+.critical-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-card);
+}
+
+.critical-strip--danger {
+    border-color: var(--danger-border);
+    background-color: var(--surface);
+}
+
+/* ── Tag Input (Chips) ───────────────────────────────────────────────── */
+.tag-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 6px var(--space-2);
+    min-height: 42px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-input);
+    align-items: center;
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px var(--space-2);
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.tag-chip--danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger-border);
+}
+
+.tag-chip__remove {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    color: inherit;
+    padding: 0;
+    opacity: 0.7;
+}
+
+.tag-chip__remove:hover {
+    opacity: 1;
+}
+
+.tag-input-field {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 120px;
+    height: 28px;
+    background: transparent;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--ink);
+}
+
+/* ── Modal Dialog ────────────────────────────────────────────────────── */
+#dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+#dialog-overlay[hidden] {
+    display: none !important;
+}
+
+.dialog-box {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--space-5);
+    box-shadow: var(--shadow-lg);
+    animation: dialogPop 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 480px) {
+    .dialog-box {
+        padding: var(--space-4);
+        max-height: 94vh;
+    }
+
+    .dialog__actions {
+        flex-direction: column-reverse;
+    }
+
+    .dialog__actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@keyframes dialogPop {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ── Toast Notifications ─────────────────────────────────────────────── */
+#toast-container {
+    position: fixed;
+    bottom: var(--space-5);
+    right: var(--space-5);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 380px;
+    width: calc(100% - var(--space-8));
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    pointer-events: auto;
+    animation: toastSlideIn 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toast--success {
+    border-left: 4px solid var(--success);
+}
+
+.toast--danger {
+    border-left: 4px solid var(--danger);
+}
+
+.toast--warning {
+    border-left: 4px solid var(--warning);
+}
+
+.toast--info {
+    border-left: 4px solid var(--primary);
+}
+
+/* ── Clean Swiss Tables ──────────────────────────────────────────────── */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    padding: 12px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 14px 16px;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover td {
+    background-color: var(--surface-2);
+}
+
+/* ── Error Pages ─────────────────────────────────────────────────────── */
+.error-page {
+    max-width: 520px;
+    margin: var(--space-12) auto;
+    text-align: center;
+    padding: var(--space-8) var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.error-page h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: var(--space-2);
+}
+
+.error-page p {
+    color: var(--ink-2);
+    margin-bottom: var(--space-6);
+    line-height: 1.6;
+}

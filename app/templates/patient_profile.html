@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Profile Settings{% endblock %}
+
+
+
+{% block main %}
+<div class="patient-profile-container page-container--narrow animate-fade-in">
+
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-5);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1);">Personal Profile Details</h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin-bottom: var(--space-5);">
+      Update your phone number, residential address, and emergency contact details.
+    </p>
+
+    <form id="form-patient-profile" novalidate>
+      
+      <!-- Locked Identity Information -->
+      <div style="padding: var(--space-3) var(--space-4); background: var(--surface-2); border-radius: var(--radius-btn); margin-bottom: var(--space-4); font-size: 0.875rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span style="color: var(--ink-3);">Full Legal Name:</span>
+          <strong id="pro-name" style="color: var(--ink);">—</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span style="color: var(--ink-3);">Date of Birth &amp; Gender:</span>
+          <span id="pro-dob-gender" style="color: var(--ink);">—</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--ink-3);">Aadhaar Last 4:</span>
+          <span id="pro-aadhaar" style="font-family: var(--font-mono); color: var(--ink);">—</span>
+        </div>
+      </div>
+
+      <!-- Editable Contact Phone -->
+      <div class="form-group">
+        <label class="form-label" for="input-pro-phone">Contact Phone Number</label>
+        <input type="tel" id="input-pro-phone" name="phone" class="form-input" maxlength="10" required>
+      </div>
+
+      <!-- Editable Residential Address -->
+      <div class="form-group">
+        <label class="form-label" for="input-pro-address">Residential Address</label>
+        <textarea id="input-pro-address" name="address" class="form-textarea" rows="2" placeholder="Street, City, Pin Code"></textarea>
+      </div>
+
+      <!-- Editable Primary Emergency Contact -->
+      <div style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line); margin-bottom: var(--space-4);">
+        <strong style="display: block; font-size: 0.9375rem; margin-bottom: var(--space-2); color: var(--ink);">Next of Kin / Primary Emergency Contact</strong>
+        
+        <div class="grid-2-equal" style="margin-bottom: var(--space-3);">
+          <div>
+            <label class="form-label" style="font-size: 0.75rem;" for="input-pro-ec-name">Contact Name</label>
+            <input type="text" id="input-pro-ec-name" class="form-input" required>
+          </div>
+          <div>
+            <label class="form-label" style="font-size: 0.75rem;" for="input-pro-ec-relation">Relationship</label>
+            <input type="text" id="input-pro-ec-relation" class="form-input" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" style="font-size: 0.75rem;" for="input-pro-ec-phone">Contact Phone</label>
+          <input type="tel" id="input-pro-ec-phone" class="form-input" maxlength="10" required>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-save-profile" class="btn btn--primary btn--block btn--lg">
+        Save Profile Changes
+      </button>
+
+    </form>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/patient_profile.js';
+{% endblock %}

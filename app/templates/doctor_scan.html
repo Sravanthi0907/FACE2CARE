@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Emergency Face Scan{% endblock %}
+
+
+
+
+
+{% block main %}
+<div class="scan-view-container page-container--narrow animate-fade-in" style="text-align: center;">
+
+  <div style="margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between;">
+    <div>
+      <h1 style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 0;">ER Live Patient Scanner</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">Aim at patient's face for instant emergency matching</span>
+    </div>
+    <a href="/doctor/" class="btn btn--ghost btn--sm">&times; Exit Scan</a>
+  </div>
+
+  <!-- Camera Viewport with Signature Scan Overlay -->
+  <div class="camera-viewport" data-state="idle" style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-3); box-shadow: 0 8px 24px rgba(0,0,0,0.25);">
+    <video id="scan-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+    <canvas id="scan-canvas" hidden></canvas>
+    
+    <!-- Target Corner Brackets & Reticle -->
+    <div class="camera-overlay">
+      <div class="camera-reticle"></div>
+      <div class="scan-line" id="scan-laser-line"></div>
+    </div>
+
+    <!-- Status Badge overlay -->
+    <div id="scan-status-pill" style="position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.75); backdrop-filter: blur(4px); color: #fff; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8125rem; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);" id="scan-status-dot"></span>
+      <span id="scan-status-text">Camera Standby</span>
+    </div>
+
+    <!-- Hint text bar at bottom of video -->
+    <div id="scan-hint" style="position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(15,23,42,0.85); color: #fff; font-size: 0.875rem; padding: 8px 12px; border-radius: var(--radius-btn); line-height: 1.4;">
+      Align patient's face inside the viewfinder
+    </div>
+  </div>
+
+  <!-- Controls Bar -->
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-bottom: var(--space-4);">
+    <button type="button" id="btn-start-scan-cam" class="btn btn--secondary btn--lg" style="flex: 1; min-width: 140px;">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#camera"/></svg> Start Camera
+    </button>
+    <button type="button" id="btn-manual-trigger" class="btn btn--primary btn--lg" style="flex: 2; min-width: 160px;" disabled>
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#scan"/></svg> Scan Now
+    </button>
+    <button type="button" id="btn-upload-scan-file" class="btn btn--secondary btn--lg" style="flex: 1; min-width: 140px;" title="Upload Patient Photo">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#file"/></svg> Upload Photo
+    </button>
+    <input type="file" id="scan-file-input" accept="image/*" hidden>
+    <button type="button" id="btn-flip-cam" class="btn btn--secondary btn--icon btn--lg" title="Flip Camera" aria-label="Flip camera">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#refresh"/></svg>
+    </button>
+  </div>
+
+  <!-- Secondary Options Footer -->
+  <div class="card" style="padding: var(--space-3); font-size: 0.8125rem; color: var(--ink-2); display: flex; align-items: center; justify-content: space-between;">
+    <span>Patient face obscured by severe trauma or bandaged?</span>
+    <div style="display: flex; gap: var(--space-2);">
+      <a href="/doctor/" class="btn btn--secondary btn--sm">Search Directory Manually</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/doctor_scan.js';
+{% endblock %}

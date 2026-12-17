@@ -1,0 +1,260 @@
+/* camera.css — Camera viewport & Signature Scan Frame (Section 13.4, 13.6) */
+
+.camera-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto var(--space-4) auto;
+}
+
+/* ── 4:3 Aspect Ratio Viewport ───────────────────────────────────────────── */
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 70vh;
+  background-color: #0E1514;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Visual preview is mirrored via CSS only (Section 11.5) */
+  transform: scaleX(-1);
+  display: block;
+}
+
+/* Off-screen canvas used for un-mirrored capture */
+.camera-canvas {
+  display: none;
+}
+
+/* ── Signature Scan Frame: 4 Corner Brackets (Teal / Green / Amber) ──────── */
+.corner-bracket {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: var(--primary);
+  border-style: solid;
+  pointer-events: none;
+  transition: border-color 200ms ease;
+  z-index: 10;
+}
+
+.corner-bracket--tl {
+  top: 16px;
+  left: 16px;
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 8px;
+}
+
+.corner-bracket--tr {
+  top: 16px;
+  right: 16px;
+  border-width: 4px 4px 0 0;
+  border-top-right-radius: 8px;
+}
+
+.corner-bracket--bl {
+  bottom: 16px;
+  left: 16px;
+  border-width: 0 0 4px 4px;
+  border-bottom-left-radius: 8px;
+}
+
+.corner-bracket--br {
+  bottom: 16px;
+  right: 16px;
+  border-width: 0 4px 4px 0;
+  border-bottom-right-radius: 8px;
+}
+
+/* Status state transitions */
+.camera-viewport.ready .corner-bracket {
+  border-color: var(--success);
+}
+
+.camera-viewport.hint-active .corner-bracket {
+  border-color: var(--warning);
+}
+
+/* ── Biometric HUD Overlay & Facial Targeting Reticle ───────────────────── */
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.camera-reticle {
+  position: relative;
+  width: min(70%, 250px);
+  aspect-ratio: 3 / 4;
+  border-radius: 44px;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.32);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.camera-reticle::before,
+.camera-reticle::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--primary);
+  border-style: solid;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.camera-reticle::before {
+  top: -2px;
+  left: -2px;
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 14px;
+}
+
+.camera-reticle::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 4px 4px 0;
+  border-bottom-right-radius: 14px;
+}
+
+/* Viewport state reactions */
+.camera-viewport[data-state="active"] .camera-reticle {
+  border-color: var(--primary);
+  border-style: solid;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35), 0 0 16px rgba(13, 148, 136, 0.4);
+}
+
+.camera-viewport[data-state="scanning"] .camera-reticle {
+  border-color: var(--primary-light);
+  border-style: solid;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45), 0 0 24px rgba(20, 184, 166, 0.6);
+  animation: reticlePulse 1.2s infinite ease-in-out;
+}
+
+.camera-viewport[data-state="ready"] .camera-reticle {
+  border-color: var(--success);
+  border-style: solid;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35), 0 0 20px rgba(5, 150, 105, 0.5);
+}
+
+@keyframes reticlePulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+/* ── Moving Thin Teal Scan Line (60fps transform animation) ──────────────── */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--primary-light) 50%, transparent 100%);
+  box-shadow: 0 0 10px var(--primary), 0 0 20px rgba(13, 148, 136, 0.5);
+  pointer-events: none;
+  animation: scan-vertical 2.4s infinite ease-in-out;
+  z-index: 9;
+}
+
+@keyframes scan-vertical {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(min(480px, 70vh));
+    opacity: 0.2;
+  }
+}
+
+@keyframes biometricSweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(min(480px, 70vh));
+    opacity: 0.2;
+  }
+}
+
+/* Accessibility: Disable animation under prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── Live Guidance Overlay ───────────────────────────────────────────────── */
+.camera-guidance {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(14, 21, 20, 0.85);
+  color: #FFFFFF;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 15;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.camera-guidance--amber {
+  background: rgba(180, 83, 9, 0.9);
+  color: #FFFFFF;
+}
+
+.camera-guidance--green {
+  background: rgba(21, 128, 61, 0.9);
+  color: #FFFFFF;
+}
+
+/* ── Phone Landscape Mode Support (Section 13.6) ─────────────────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .camera-container {
+    flex-direction: row;
+    max-width: 900px;
+    gap: var(--space-4);
+  }
+  .camera-viewport {
+    max-height: 80vh;
+    flex: 1;
+  }
+  .camera-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+}

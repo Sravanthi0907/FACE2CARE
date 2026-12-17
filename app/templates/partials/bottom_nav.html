@@ -1,0 +1,65 @@
+{# Mobile Ergonomic Floating Pill Bottom Navigation #}
+{% if active_portal and not hide_sidebar %}
+<nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+  {% if active_portal == 'patient' %}
+    <a href="/patient/" class="bottom-nav__item {% if request.path == '/patient/' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#heart"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/patient/record" class="bottom-nav__item {% if request.path == '/patient/record' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#clipboard"/></svg>
+      <span>Records</span>
+    </a>
+    <a href="/patient/reminders" class="bottom-nav__item {% if request.path == '/patient/reminders' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#pill"/></svg>
+      <span>Meds</span>
+    </a>
+    <a href="/patient/health-card" class="bottom-nav__item {% if request.path in ['/patient/health-card', '/patient/healthcard'] %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#qr-card"/></svg>
+      <span>Card</span>
+    </a>
+    <a href="/patient/profile" class="bottom-nav__item {% if request.path == '/patient/profile' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#person"/></svg>
+      <span>Profile</span>
+    </a>
+  {% elif active_portal == 'doctor' %}
+    <a href="/doctor/" class="bottom-nav__item {% if request.path == '/doctor/' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#emergency"/></svg>
+      <span>Bay</span>
+    </a>
+    <a href="/doctor/scan" class="bottom-nav__item {% if request.path in ['/doctor/scan', '/doctor/scan-result'] %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#biometric-scan"/></svg>
+      <span>Scan</span>
+    </a>
+    <a href="/doctor/patients" class="bottom-nav__item {% if request.path.startswith('/doctor/patient') %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#search"/></svg>
+      <span>Patients</span>
+    </a>
+    <a href="/logout" class="bottom-nav__item logout-btn" style="color: var(--danger);">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#lock"/></svg>
+      <span>Logout</span>
+    </a>
+  {% elif active_portal == 'admin' %}
+    <a href="/admin/" class="bottom-nav__item {% if request.path == '/admin/' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#shield"/></svg>
+      <span>Admin</span>
+    </a>
+    <a href="/admin/approvals" class="bottom-nav__item {% if request.path == '/admin/approvals' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#check-circle"/></svg>
+      <span>Verify</span>
+    </a>
+    <a href="/admin/data" class="bottom-nav__item {% if request.path == '/admin/data' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#file"/></svg>
+      <span>Data</span>
+    </a>
+    <a href="/admin/audit" class="bottom-nav__item {% if request.path == '/admin/audit' %}active{% endif %}">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#clipboard"/></svg>
+      <span>Audit</span>
+    </a>
+    <a href="/logout" class="bottom-nav__item logout-btn" style="color: var(--danger);">
+      <svg aria-hidden="true"><use href="/static/img/icons.svg#lock"/></svg>
+      <span>Exit</span>
+    </a>
+  {% endif %}
+</nav>
+{% endif %}

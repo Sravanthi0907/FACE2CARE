@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Register — Step 3 of 3 (Face Enrolment){% endblock %}
+
+{% block main %}
+<div class="auth-container page-container--narrow animate-fade-in" style="max-width: 640px;">
+
+  <!-- Step Progress Indicator -->
+  <div id="step-progress-bar" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6);">
+    <div style="display: flex; align-items: center; gap: var(--space-2); opacity: 0.7;">
+      <span class="badge badge--success" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">✓</span>
+      <span>Account</span>
+    </div>
+    <div id="step3-div-med" style="flex: 1; height: 2px; background: var(--primary); margin: 0 var(--space-3);"></div>
+    <div id="step3-item-med" style="display: flex; align-items: center; gap: var(--space-2); opacity: 0.7;">
+      <span class="badge badge--success" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">✓</span>
+      <span>Medical Profile</span>
+    </div>
+    <div style="flex: 1; height: 2px; background: var(--primary); margin: 0 var(--space-3);"></div>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <span id="step3-num-face" class="badge badge--strong" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">3</span>
+      <span style="font-weight: 600; color: var(--primary);">Face Enrolment</span>
+    </div>
+  </div>
+
+  <div class="card" style="padding: var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1);">Biometric Face Enrolment</h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin-bottom: var(--space-4);">
+      Capture 5 facial poses to build your resilient emergency template. Raw photos are destroyed immediately after feature extraction.
+    </p>
+
+    <!-- Pose Checklist Indicators -->
+    <div id="pose-tracker" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); text-align: center;">
+      <div class="pose-step-box" data-pose="front" style="padding: var(--space-2); border: 2px solid var(--primary); border-radius: var(--radius-btn); background: var(--primary-soft);">
+        <div style="font-size: 0.75rem; font-weight: 600;">1. Front</div>
+        <span class="pose-status" style="font-size: 0.6875rem; color: var(--primary);">Current</span>
+      </div>
+      <div class="pose-step-box" data-pose="slight_left" style="padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-btn);">
+        <div style="font-size: 0.75rem; font-weight: 600;">2. Left</div>
+        <span class="pose-status" style="font-size: 0.6875rem; color: var(--ink-3);">Pending</span>
+      </div>
+      <div class="pose-step-box" data-pose="slight_right" style="padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-btn);">
+        <div style="font-size: 0.75rem; font-weight: 600;">3. Right</div>
+        <span class="pose-status" style="font-size: 0.6875rem; color: var(--ink-3);">Pending</span>
+      </div>
+      <div class="pose-step-box" data-pose="slight_up" style="padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-btn);">
+        <div style="font-size: 0.75rem; font-weight: 600;">4. Tilt Up</div>
+        <span class="pose-status" style="font-size: 0.6875rem; color: var(--ink-3);">Pending</span>
+      </div>
+      <div class="pose-step-box" data-pose="slight_down" style="padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-btn);">
+        <div style="font-size: 0.75rem; font-weight: 600;">5. Tilt Down</div>
+        <span class="pose-status" style="font-size: 0.6875rem; color: var(--ink-3);">Pending</span>
+      </div>
+    </div>
+
+    <!-- Camera Viewport -->
+    <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-4);">
+      <video id="enrol-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);"></video>
+      <canvas id="enrol-canvas" hidden></canvas>
+      
+      <!-- Oval face guide -->
+      <div id="enrol-face-oval" style="position: absolute; inset: 0; pointer-events: none; border: 2px dashed rgba(255,255,255,0.5); border-radius: 50%; margin: 8% 18%;"></div>
+
+      <!-- Live Instruction Bar -->
+      <div id="enrol-hint-bar" style="position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); color: #fff; font-size: 0.875rem; text-align: center; padding: 8px 12px; border-radius: var(--radius-btn); line-height: 1.4;">
+        Click "Start Camera" to begin enrolment
+      </div>
+    </div>
+
+    <!-- Camera Buttons -->
+    <div style="display: flex; gap: var(--space-3); margin-bottom: var(--space-5);">
+      <button type="button" id="btn-start-enrol-cam" class="btn btn--secondary btn--lg" style="flex: 1;">
+        <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#camera"/></svg> Start Camera
+      </button>
+      <button type="button" id="btn-capture-pose" class="btn btn--primary btn--lg" style="flex: 1;" disabled>
+        Capture Current Pose
+      </button>
+      <button type="button" id="btn-retake-enrol" class="btn btn--ghost btn--lg" hidden>
+        Retake
+      </button>
+    </div>
+
+    <!-- Explicit Consent Checkbox -->
+    <div style="padding: var(--space-4); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-btn); margin-bottom: var(--space-5);">
+      <label style="display: flex; align-items: flex-start; gap: var(--space-3); cursor: pointer; font-size: 0.875rem;">
+        <input type="checkbox" id="check-consent" required style="margin-top: 3px;">
+        <span style="color: var(--ink-2); line-height: 1.5;">
+          <strong style="color: var(--ink);">Biometric Consent Declaration:</strong><br>
+          I explicitly consent to the extraction and Fernet AES-128 encrypted storage of my face embedding solely for emergency medical identification. I understand my raw camera images will be discarded immediately and that I retain the right to erase my biometric data at any time.
+        </span>
+      </label>
+    </div>
+
+    <!-- Final Submit Button -->
+    <div style="display: flex; gap: var(--space-3);">
+      <a href="/register/step2" class="btn btn--secondary btn--lg" style="flex: 1;">&larr; Back to Medical</a>
+      <button type="button" id="btn-complete-enrol" class="btn btn--primary btn--lg" style="flex: 2;" disabled>
+        Finalize Registration &amp; Enrol
+      </button>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/register.js';
+{% endblock %}

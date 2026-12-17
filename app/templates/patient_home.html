@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Patient Portal{% endblock %}
+
+{% block head_extra %}
+<style>
+  .critical-strip-grid {
+    border: 1px solid var(--line);
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: stretch;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-card);
+  }
+  .pat-contact-box {
+    min-width: 200px;
+    border-left: 1px solid var(--line);
+    padding-left: var(--space-4);
+  }
+  @media (max-width: 640px) {
+    .critical-strip-grid {
+      padding: var(--space-4);
+      gap: var(--space-4);
+      flex-direction: column;
+    }
+    .pat-contact-box {
+      border-left: none;
+      border-top: 1px solid var(--line);
+      padding-left: 0;
+      padding-top: var(--space-3);
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="patient-home-container page-container animate-fade-in" style="padding-top: var(--space-2);">
+
+  <!-- Welcome Greeting -->
+  <div style="margin-bottom: var(--space-5);">
+    <h1 style="font-size: 1.625rem; font-weight: 800; color: var(--ink); margin-bottom: 4px;">
+      Welcome, <span id="pat-welcome-name">Patient</span>
+    </h1>
+    <p style="font-size: 0.9375rem; color: var(--ink-2); margin: 0;">
+      Your emergency health record is active and ready to assist trauma teams.
+    </p>
+  </div>
+
+  <!-- THE CRITICAL STRIP (Emergency Medical Summary) -->
+  <div class="critical-strip-grid card">
+    
+    <!-- Blood Group -->
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0F172A; color: #fff; padding: var(--space-3) var(--space-5); border-radius: 12px; min-width: 110px; text-align: center;">
+      <span style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;">BLOOD GROUP</span>
+      <span id="pat-blood-group" style="font-size: 2.75rem; font-weight: 900; line-height: 1; margin: 4px 0;">Unknown</span>
+      <span style="font-size: 0.625rem; opacity: 0.7;">ON FILE</span>
+    </div>
+
+    <!-- Severe Allergies -->
+    <div style="flex: 1; min-width: 220px;">
+      <div style="display: flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); color: var(--danger); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase;">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#alert-triangle"/></svg>
+        SEVERE ALLERGIES
+      </div>
+      <div id="pat-allergies-list" style="display: flex; flex-wrap: wrap; gap: var(--space-1); min-height: 36px; align-items: center;">
+        <span style="color: var(--ink-3); font-size: 0.875rem;">None Reported</span>
+      </div>
+    </div>
+
+    <!-- Critical Conditions -->
+    <div style="flex: 1; min-width: 200px;">
+      <div style="display: flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); color: var(--ink); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase;">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#heart"/></svg>
+        CRITICAL CONDITIONS
+      </div>
+      <div id="pat-conditions-list" style="display: flex; flex-wrap: wrap; gap: var(--space-1); min-height: 36px; align-items: center;">
+        <span style="color: var(--ink-3); font-size: 0.875rem;">None Reported</span>
+      </div>
+    </div>
+
+    <!-- Emergency Contact -->
+    <div class="pat-contact-box">
+      <div style="display: flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); color: var(--primary); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase;">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#phone"/></svg>
+        EMERGENCY CONTACT
+      </div>
+      <div id="pat-contact-info" style="font-size: 0.875rem; color: var(--ink);">
+        None on file
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/patient_home.js';
+{% endblock %}

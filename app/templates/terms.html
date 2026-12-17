@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use{% endblock %}
+
+{% block main %}
+<div class="info-container page-container--narrow animate-fade-in" style="max-width: 800px; margin: var(--space-6) auto; padding: 0 var(--space-2);">
+
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-2);">Terms of Use &amp; Clinical Disclaimer</h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0;">Emergency Decision-Support Operating Guidelines</p>
+  </div>
+
+  <div class="card" style="padding: var(--space-6); line-height: 1.6; font-size: 0.9375rem; color: var(--ink-2);">
+    
+    <div style="padding: var(--space-4); background: var(--warning-soft); border: 1px solid var(--warning); border-radius: var(--radius-btn); margin-bottom: var(--space-4); color: var(--warning);">
+      <strong style="display: block; font-size: 1rem; margin-bottom: 4px;">CRITICAL CLINICAL NOTICE</strong>
+      FACE2CARE is an auxiliary decision-support tool. It does not replace clinical judgment, physical patient identification protocols, laboratory cross-matching, or attending medical officer responsibility.
+    </div>
+
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-4); margin-bottom: var(--space-2);">1. Clinician Obligations</h2>
+    <p>
+      Authorized physicians utilizing FACE2CARE in trauma, resuscitation, or emergency department scenarios agree to:
+    </p>
+    <ul style="padding-left: var(--space-4);">
+      <li>Corroborate match findings using secondary identification (government ID, hospital wristbands, relatives) whenever feasible.</li>
+      <li>Perform laboratory ABO/Rh cross-matching prior to un-crossmatched blood product administration whenever clinical urgency permits.</li>
+      <li>Record an honest and verifiable clinical justification for every emergency record accessed.</li>
+    </ul>
+
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-4); margin-bottom: var(--space-2);">2. Role Misuse &amp; Penalties</h2>
+    <p>
+      Accessing patient records without genuine clinical need or attempting unauthorized extraction of biometric data constitutes a violation of hospital security policy and applicable data privacy legislation. All interactions are permanently and immutably logged with source IP address and timestamp.
+    </p>
+
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: center;">
+      <a href="/" class="btn btn--secondary">&larr; Return to Home</a>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

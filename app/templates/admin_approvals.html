@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Doctor Approvals Queue{% endblock %}
+
+
+
+{% block main %}
+<div id="approvals-panel" class="page-container animate-fade-in">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+    <div>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0;">Doctor Approval Queue</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">Verify medical credentials before unlocking trauma bay scanning permissions</span>
+    </div>
+    <a href="/admin/" class="btn btn--secondary btn--sm">&larr; Overview</a>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: var(--space-5);">
+    <table class="table" style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2);">
+        <tr>
+          <th style="padding: var(--space-3) var(--space-4);">Applicant Doctor</th>
+          <th style="padding: var(--space-3) var(--space-4);">Licence / Registration</th>
+          <th style="padding: var(--space-3) var(--space-4);">Hospital &amp; Department</th>
+          <th style="padding: var(--space-3) var(--space-4); text-align: right;">Review Action</th>
+        </tr>
+      </thead>
+      <tbody id="approvals-tbody">
+        <tr>
+          <td colspan="4" style="padding: var(--space-6); text-align: center; color: var(--ink-3);">
+            Loading pending approvals...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/admin.js';
+{% endblock %}

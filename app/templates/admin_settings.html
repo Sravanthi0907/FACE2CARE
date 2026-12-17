@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}System Settings{% endblock %}
+
+
+
+{% block main %}
+<div id="settings-panel" class="page-container--narrow animate-fade-in">
+
+  <div style="margin-bottom: var(--space-5);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 2px;">System Configuration</h1>
+    <span style="font-size: 0.8125rem; color: var(--ink-2);">Tune facial match sensitivity, clinical rate limits, and security controls</span>
+  </div>
+
+  <form id="form-admin-settings" class="card" style="padding: var(--space-6);" novalidate>
+    
+    <!-- Matching Thresholds -->
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3); border-bottom: 1px solid var(--line); padding-bottom: 6px;">
+      Biometric Cosine Similarity Thresholds
+    </h2>
+
+    <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="set-strong">Strong Match Threshold</label>
+        <input type="number" id="set-strong" step="0.01" min="0.30" max="0.90" class="form-input" value="0.48">
+        <span class="form-helper">Default: 0.48 (Zero false accept baseline)</span>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="set-possible">Possible Match Threshold</label>
+        <input type="number" id="set-possible" step="0.01" min="0.20" max="0.70" class="form-input" value="0.36">
+        <span class="form-helper">Default: 0.36 (Secondary caution tier)</span>
+      </div>
+    </div>
+
+    <!-- Security & Timers -->
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-5); margin-bottom: var(--space-3); border-bottom: 1px solid var(--line); padding-bottom: 6px;">
+      Clinical Rate Limits &amp; Timeouts
+    </h2>
+
+    <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="set-scan-rate">Doctor Max Scans / Hour</label>
+        <input type="number" id="set-scan-rate" min="5" max="120" class="form-input" value="30">
+        <span class="form-helper">Anti-harvesting threshold (Default: 30)</span>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="set-session-timeout">Inactivity Auto-Logout (Mins)</label>
+        <input type="number" id="set-session-timeout" min="1" max="60" class="form-input" value="15">
+        <span class="form-helper">Session expiry (Default: 15 mins)</span>
+      </div>
+    </div>
+
+    <!-- Liveness Toggles -->
+    <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin-top: var(--space-5); margin-bottom: var(--space-3); border-bottom: 1px solid var(--line); padding-bottom: 6px;">
+      Liveness Challenge Policy
+    </h2>
+
+    <div style="margin-bottom: var(--space-5);">
+      <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer; margin-bottom: var(--space-2);">
+        <input type="checkbox" id="check-active-liveness" checked>
+        <span style="font-size: 0.875rem; color: var(--ink);">
+          <strong>Enable Active Head-Turn Challenge</strong> (Requires live turn left/right)
+        </span>
+      </label>
+      <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer;">
+        <input type="checkbox" id="check-passive-liveness" checked>
+        <span style="font-size: 0.875rem; color: var(--ink);">
+          <strong>Enable Passive FFT &amp; Texture Analysis</strong> (Prevents screen replays)
+        </span>
+      </label>
+    </div>
+
+    <button type="submit" id="btn-save-settings" class="btn btn--primary btn--block btn--lg">
+      Save System Configuration
+    </button>
+
+  </form>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/admin.js';
+{% endblock %}

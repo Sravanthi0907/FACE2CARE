@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Emergency Doctor Dashboard{% endblock %}
+
+{% block main %}
+<div class="doctor-dashboard page-container animate-fade-in">
+
+  <!-- Hero ER Scan Banner -->
+  <div class="card" style="padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); margin-bottom: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);">
+    <div style="max-width: 540px;">
+      <span class="badge badge--neutral" style="margin-bottom: var(--space-2); font-size: 0.75rem; font-weight: 600;">
+        TRAUMA BAY RESUSCITATION
+      </span>
+      <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;">
+        Emergency Patient Face Scan
+      </h1>
+      <p style="font-size: 0.9375rem; color: var(--ink-2); margin: 0; line-height: 1.5;">
+        Point device camera at incoming trauma patient. Identifies enrolled patients and displays blood group, allergies, and critical contacts in under 3 seconds.
+      </p>
+    </div>
+    <div>
+      <a href="/doctor/scan" id="scan-btn" class="btn btn--primary btn--lg" style="min-width: 200px;">
+        <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#camera"/></svg>
+        Launch ER Scan
+      </a>
+    </div>
+  </div>
+
+  <!-- Patient Directory Search (Full Width) -->
+  <div class="card" style="padding: var(--space-6); margin-bottom: var(--space-6);">
+    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+      <svg width="20" height="20" style="color: var(--primary);"><use href="/static/img/icons.svg#search"/></svg>
+      Patient Directory Search
+    </h2>
+    
+    <div style="position: relative; margin-bottom: var(--space-4);">
+      <input type="search" id="input-search-patient" class="form-input" placeholder="Search by patient name, phone, or Aadhaar last 4..." autocomplete="off" style="font-size: 1rem; padding: 12px 16px;">
+    </div>
+
+    <div id="search-results-box" style="min-height: 100px;">
+      <div id="search-placeholder" style="color: var(--ink-3); font-size: 0.875rem; text-align: center; padding: var(--space-4) 0;">
+        Type at least 2 characters to search enrolled patients.
+      </div>
+      <div id="search-results-list" hidden style="display: flex; flex-direction: column; gap: var(--space-2);"></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/doctor_home.js';
+{% endblock %}

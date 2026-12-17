@@ -1,0 +1,75 @@
+/* print.css — Health ID Card Print Stylesheet (Section 13.6) */
+
+@media print {
+
+  /* Hide navigation, header, footer, buttons, toasts */
+  .top-bar,
+  .sidebar,
+  .bottom-nav,
+  .site-footer,
+  .btn,
+  #toast-container,
+  #dialog-overlay,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Credit-card proportions on A4: 85.6mm x 53.98mm with cut lines */
+  .printable-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+  }
+
+  .health-id-card {
+    width: 85.6mm;
+    height: 53.98mm;
+    border: 1px dashed #444444 !important;
+    border-radius: 4mm;
+    padding: 4mm;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-inside: avoid;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .health-id-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 2mm;
+  }
+
+  .health-id-card__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .health-id-card__qr svg {
+    width: 25mm !important;
+    height: 25mm !important;
+  }
+}

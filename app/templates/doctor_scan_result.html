@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Emergency Scan Results{% endblock %}
+
+{% block main %}
+<div class="scan-result-container page-container animate-fade-in" style="padding-bottom: var(--space-6);">
+
+  <!-- Header Banner -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-5); border-bottom: 1px solid var(--line); padding-bottom: 16px;">
+    <div>
+      <h1 style="font-size: 1.4rem; font-weight: 700; color: var(--ink); margin: 0;">ER Biometric Scan Match</h1>
+      <span style="font-size: 0.8125rem; color: var(--ink-2);">Trauma identification candidate match</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a href="/doctor/scan" class="btn btn--secondary btn--sm" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#camera"/></svg> Rescan
+      </a>
+      <a href="/doctor/" class="btn btn--secondary btn--sm" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+        Directory Search
+      </a>
+    </div>
+  </div>
+
+  <!-- Hidden tier alert container to preserve JS bindings without displaying on screen -->
+  <div id="match-tier-alert" style="display: none;" aria-hidden="true">
+    <div id="match-tier-icon"></div>
+    <div id="match-tier-badge"></div>
+    <div id="match-tier-message"></div>
+  </div>
+
+  <!-- Candidates Container -->
+  <div id="candidates-container" style="display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6);">
+    <!-- Rendered via doctor_scan_result.js -->
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/doctor_scan_result.js';
+{% endblock %}

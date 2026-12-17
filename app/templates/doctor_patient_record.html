@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Emergency Clinical Summary{% endblock %}
+
+{% block main %}
+<div id="record-root" data-patient-id="{{ patient_id }}" class="patient-record-container page-container animate-fade-in">
+
+  <!-- Top Action Bar -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+    <a href="/doctor/" class="btn btn--secondary btn--sm">
+      &larr; Dashboard
+    </a>
+    <div style="display: flex; gap: var(--space-2);">
+      <button type="button" id="btn-print-record" class="btn btn--ghost btn--sm">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#print"/></svg> Print Emergency Chart
+      </button>
+      <a href="/doctor/scan" class="btn btn--primary btn--sm">
+        <svg width="16" height="16" aria-hidden="true"><use href="/static/img/icons.svg#camera"/></svg> New Face Scan
+      </a>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CRITICAL PATIENT IDENTITY -->
+  <section class="card" style="padding: var(--space-5); margin-bottom: var(--space-5); border: 1px solid var(--line); background: var(--surface);">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);">
+      
+      <!-- Patient Identity Details -->
+      <div style="flex: 1; min-width: 260px;">
+        <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+          <h1 id="patient-name" style="font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--ink); margin: 0;">
+            Loading Patient...
+          </h1>
+          <span id="patient-status-badge" class="badge badge--strong">Enrolled Patient</span>
+          <span id="patient-verification-badge" class="badge badge--neutral">Patient-Reported</span>
+        </div>
+
+        <div id="patient-meta" style="font-size: 0.9375rem; color: var(--ink-2); line-height: 1.6; margin-top: 6px;">
+          <strong>Patient ID:</strong> <code id="meta-patient-id">—</code> &bull;
+          <strong>DOB / Age:</strong> <span id="meta-dob-age">—</span> &bull;
+          <strong>Gender:</strong> <span id="meta-gender">—</span><br>
+          <strong>Phone:</strong> <span id="meta-phone">—</span> &bull;
+          <strong>Address / Unit:</strong> <span id="meta-address">—</span>
+        </div>
+      </div>
+
+      <!-- Blood Group Display (44pt / 2.75rem High Contrast) -->
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0F172A; color: #FFFFFF; padding: var(--space-4) var(--space-6); border-radius: 14px; min-width: 140px; text-align: center; box-shadow: var(--shadow-md);">
+        <span style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #94A3B8;">BLOOD GROUP</span>
+        <span id="cs-blood-group" style="font-size: 2.75rem; font-weight: 900; line-height: 1.1; margin: 4px 0; color: #FFFFFF;">—</span>
+        <span id="blood-group-status" style="font-size: 0.6875rem; font-weight: 600; color: #38BDF8;">LAB VERIFIED</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: CRITICAL EMERGENCY INFORMATION (HIGH VISIBILITY STRIP) -->
+  <section class="card" style="border: 1px solid var(--line); padding: var(--space-5); margin-bottom: var(--space-6); background: var(--surface);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line);">
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <svg width="22" height="22" style="color: var(--danger);"><use href="/static/img/icons.svg#alert-triangle"/></svg>
+        <h2 style="font-size: 1.125rem; font-weight: 800; color: var(--danger); margin: 0; text-transform: uppercase; letter-spacing: 0.05em;">
+          Critical Emergency Profile
+        </h2>
+      </div>
+      <button type="button" id="btn-edit-critical-strip" class="btn btn--secondary btn--sm">
+        <svg width="15" height="15"><use href="/static/img/icons.svg#edit"/></svg> Edit Critical Strip
+      </button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5);">
+      
+      <!-- 1. Severe Allergies -->
+      <div>
+        <div style="font-size: 0.8125rem; font-weight: 700; color: var(--danger); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 4px;">
+          <svg width="16" height="16"><use href="/static/img/icons.svg#warning"/></svg>
+          Severe Drug &amp; Environmental Allergies
+        </div>
+        <div id="cs-allergies" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; align-items: center;">
+          <span style="color: var(--ink-3); font-size: 0.875rem;">Loading allergies...</span>
+        </div>
+        <div style="font-size: 0.6875rem; color: var(--ink-3); margin-top: 4px;">
+          * Note: Absence of recorded allergies is NOT proof of non-allergy.
+        </div>
+      </div>
+
+      <!-- 2. Known Critical Conditions -->
+      <div>
+        <div style="font-size: 0.8125rem; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 4px;">
+          <svg width="16" height="16" style="color: var(--primary);"><use href="/static/img/icons.svg#heart"/></svg>
+          Known Critical Medical Conditions
+        </div>
+        <div id="cs-conditions" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; align-items: center;">
+          <span style="color: var(--ink-3); font-size: 0.875rem;">Loading conditions...</span>
+        </div>
+      </div>
+
+      <!-- 3. Current Critical Medications -->
+      <div>
+        <div style="font-size: 0.8125rem; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 4px;">
+          <svg width="16" height="16" style="color: var(--primary);"><use href="/static/img/icons.svg#pill"/></svg>
+          Current Critical Medications
+        </div>
+        <div id="cs-medications-summary" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; align-items: center;">
+          <span style="color: var(--ink-3); font-size: 0.875rem;">Loading medications...</span>
+        </div>
+      </div>
+
+      <!-- 4. Next of Kin Contacts -->
+      <div style="border-top: 1px solid var(--line); padding-top: var(--space-3); grid-column: 1 / -1;">
+        <div style="font-size: 0.8125rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); display: flex; align-items: center; gap: 4px;">
+          <svg width="16" height="16"><use href="/static/img/icons.svg#phone"/></svg>
+          Emergency Next of Kin Contacts
+        </div>
+        <div id="cs-contact" style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+          <span style="color: var(--ink-3); font-size: 0.875rem;">Loading contacts...</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: ADDITIONAL MEDICAL INFORMATION & TRAUMA PROGRESS NOTES -->
+  <section class="grid-12" style="margin-bottom: var(--space-6);">
+    
+    <!-- Clinical Progress Notes & Vitals -->
+    <div class="col-8">
+      <div class="card" style="padding: var(--space-5);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4);">
+          <div>
+            <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin: 0;">
+              Trauma Bay Clinical Notes &amp; Vitals
+            </h2>
+            <span style="font-size: 0.8125rem; color: var(--ink-3);">Tamper-evident physician documentation</span>
+          </div>
+        </div>
+
+        <!-- Add Clinical Note Form -->
+        <form id="form-add-entry" style="background: var(--surface-2); padding: var(--space-4); border-radius: var(--radius-card); margin-bottom: var(--space-5); border: 1px solid var(--line);">
+          <div style="font-weight: 600; font-size: 0.9375rem; margin-bottom: var(--space-3); color: var(--ink);">
+            Add Resuscitation Assessment &amp; Vitals
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-2); margin-bottom: var(--space-3);">
+            <div>
+              <label class="form-label" style="font-size: 0.75rem;" for="input-bp">BP (mmHg)</label>
+              <input type="text" id="input-bp" class="form-input" placeholder="e.g. 120/80">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.75rem;" for="input-pulse">Heart Rate</label>
+              <input type="number" id="input-pulse" class="form-input" placeholder="e.g. 88 bpm">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.75rem;" for="input-spo2">SpO2 (%)</label>
+              <input type="number" id="input-spo2" class="form-input" placeholder="e.g. 98">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.75rem;" for="input-temp">Temp (°F)</label>
+              <input type="text" id="input-temp" class="form-input" placeholder="e.g. 98.6">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: var(--space-3);">
+            <label class="form-label" style="font-size: 0.75rem;" for="textarea-note">Clinical Findings &amp; Interventions</label>
+            <textarea id="textarea-note" class="form-textarea" rows="3" placeholder="Enter injuries, interventions, resuscitation fluids, blood products administered..." required></textarea>
+          </div>
+
+          <button type="submit" id="btn-submit-entry" class="btn btn--primary btn--sm">
+            Save Clinical Note
+          </button>
+        </form>
+
+        <!-- Entries History Feed -->
+        <div id="entries-feed" style="display: flex; flex-direction: column; gap: var(--space-3);">
+          <div style="color: var(--ink-3); font-size: 0.875rem;">Loading clinical history...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Medications List & History -->
+    <div class="col-4">
+      <div class="card" style="padding: var(--space-5);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+          <h2 style="font-size: 1.125rem; font-weight: 700; color: var(--ink); margin: 0;">
+            Active Medications
+          </h2>
+          <button type="button" id="btn-add-med-modal" class="btn btn--secondary btn--sm">
+            + Add
+          </button>
+        </div>
+
+        <div id="medications-list" style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <div style="color: var(--ink-3); font-size: 0.875rem;">Loading medications...</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/doctor_patient_record.js';
+{% endblock %}

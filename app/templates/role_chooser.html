@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Choose Active Role{% endblock %}
+
+{% block main %}
+<div class="auth-container page-container--auth animate-fade-in" style="max-width: 520px; text-align: center;">
+
+  <div class="card" style="padding: var(--space-8) var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-2);">
+      Dual-Role Account
+    </h1>
+    <p style="font-size: 0.9375rem; color: var(--ink-2); margin-bottom: var(--space-6);">
+      You hold multiple active roles. Select which dashboard view you would like to open:
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6);">
+      
+      <!-- Doctor View Option -->
+      <button type="button" id="btn-select-doctor" class="card" style="cursor: pointer; text-align: left; padding: var(--space-4); border: 1px solid var(--line); transition: all 150ms ease; display: flex; align-items: center; gap: var(--space-4); margin: 0; width: 100%;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#doctor"/></svg>
+        </div>
+        <div style="flex: 1;">
+          <strong style="display: block; font-size: 1.0625rem; color: var(--ink); margin-bottom: 2px;">Emergency Doctor Dashboard</strong>
+          <span style="font-size: 0.8125rem; color: var(--ink-2);">Trauma Bay scanning, patient directory, clinical notes, and medication orders.</span>
+        </div>
+        <svg width="20" height="20" style="color: var(--ink-3);"><use href="/static/img/icons.svg#chevron-right"/></svg>
+      </button>
+
+      <!-- Patient View Option -->
+      <button type="button" id="btn-select-patient" class="card" style="cursor: pointer; text-align: left; padding: var(--space-4); border: 1px solid var(--line); transition: all 150ms ease; display: flex; align-items: center; gap: var(--space-4); margin: 0; width: 100%;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--surface-2); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="24" height="24" aria-hidden="true"><use href="/static/img/icons.svg#person"/></svg>
+        </div>
+        <div style="flex: 1;">
+          <strong style="display: block; font-size: 1.0625rem; color: var(--ink); margin-bottom: 2px;">Personal Patient Dashboard</strong>
+          <span style="font-size: 0.8125rem; color: var(--ink-2);">View your medical record, printable emergency QR card, reminders, and audit history.</span>
+        </div>
+        <svg width="20" height="20" style="color: var(--ink-3);"><use href="/static/img/icons.svg#chevron-right"/></svg>
+      </button>
+
+    </div>
+
+    <div style="font-size: 0.8125rem; color: var(--ink-3);">
+      You can switch between these views anytime using the top navigation bar.
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import { authApi } from '/static/js/api.js';
+
+document.getElementById('btn-select-doctor')?.addEventListener('click', async () => {
+  try {
+    await authApi.switchRole('doctor');
+    window.location.href = '/doctor/';
+  } catch (err) {
+    window.location.href = '/doctor/';
+  }
+});
+
+document.getElementById('btn-select-patient')?.addEventListener('click', async () => {
+  try {
+    await authApi.switchRole('patient');
+    window.location.href = '/patient/';
+  } catch (err) {
+    window.location.href = '/patient/';
+  }
+});
+{% endblock %}

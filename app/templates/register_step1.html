@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Register — Step 1 of 3{% endblock %}
+
+{% block main %}
+<div class="auth-container page-container--narrow animate-fade-in">
+
+  <!-- Step Progress Indicator -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6);">
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <span class="badge badge--strong" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">1</span>
+      <span style="font-weight: 600; color: var(--primary);">Account Info</span>
+    </div>
+    <div id="step-divider-med-profile" style="flex: 1; height: 2px; background: var(--line); margin: 0 var(--space-3);"></div>
+    <div id="step-indicator-med-profile" style="display: flex; align-items: center; gap: var(--space-2); opacity: 0.5;">
+      <span class="badge badge--neutral" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">2</span>
+      <span>Medical Profile</span>
+    </div>
+    <div style="flex: 1; height: 2px; background: var(--line); margin: 0 var(--space-3);"></div>
+    <div style="display: flex; align-items: center; gap: var(--space-2); opacity: 0.5;">
+      <span id="step-num-face" class="badge badge--neutral" style="width: 28px; height: 28px; border-radius: 50%; justify-content: center; padding: 0;">3</span>
+      <span>Face Enrolment</span>
+    </div>
+  </div>
+
+  <div class="card" style="padding: var(--space-6);">
+    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1);">Create Your Account</h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin-bottom: var(--space-5);">Step 1: Provide personal identity and authentication credentials.</p>
+
+    <form id="form-step1" novalidate>
+      <!-- Role Selection -->
+      <div class="form-group">
+        <label class="form-label" for="select-role">I am registering as a</label>
+        <select id="select-role" name="role" class="form-select" required>
+          <option value="patient" selected>Patient (Protect me in medical emergencies)</option>
+          <option value="doctor">Emergency Doctor / Clinician (Access patient records)</option>
+        </select>
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label class="form-label" for="input-fullname">Full Name (as per official ID)</label>
+        <input type="text" id="input-fullname" name="full_name" class="form-input" placeholder="e.g. Dr. Rajesh Kumar or Ananya Sen" required>
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label" for="input-username">Desired Username</label>
+        <input type="text" id="input-username" name="username" class="form-input" placeholder="e.g. rajesh_k (letters, numbers, underscores)" required autocomplete="username">
+        <span class="form-helper">At least 3 characters. Used for quick sign-in.</span>
+      </div>
+
+      <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+        <!-- Phone -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="input-phone">Phone Number</label>
+          <input type="tel" id="input-phone" name="phone" class="form-input" placeholder="10-digit mobile" maxlength="10" pattern="[0-9]{10}" required>
+        </div>
+
+        <!-- DOB -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="input-dob">Date of Birth</label>
+          <input type="date" id="input-dob" name="dob" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+        <!-- Gender -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="select-gender">Gender</label>
+          <select id="select-gender" name="gender" class="form-select" required>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+            <option value="O">Other</option>
+            <option value="U">Undisclosed</option>
+          </select>
+        </div>
+
+        <!-- Aadhaar (Last 4) -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="input-aadhaar">Aadhaar (Optional)</label>
+          <input type="text" id="input-aadhaar" name="aadhaar" class="form-input" placeholder="12-digit number" maxlength="12">
+          <span class="form-helper">Salted HMAC hashed; only last 4 saved.</span>
+        </div>
+      </div>
+
+      <!-- Doctor-Specific Fields (Visible only when role=doctor) -->
+      <div id="doctor-fields" hidden style="margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line);">
+        <div class="form-group">
+          <label class="form-label" for="input-licence">Medical Registration / Licence Number</label>
+          <input type="text" id="input-licence" name="licence_no" class="form-input" placeholder="e.g. MCI-2023-998811">
+        </div>
+        <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="input-hospital">Hospital Name</label>
+            <input type="text" id="input-hospital" name="hospital" class="form-input" placeholder="e.g. Apollo Trauma Centre">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="input-dept">Department</label>
+            <input type="text" id="input-dept" name="department" class="form-input" placeholder="e.g. Emergency & Trauma">
+          </div>
+        </div>
+        <div style="font-size: 0.8125rem; color: var(--warning); margin-bottom: var(--space-3);">
+          Note: Doctor accounts require administrator credential verification before clinical access is granted.
+        </div>
+      </div>
+
+      <!-- 6-Digit Security PIN -->
+      <div style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line);">
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--space-2);">6-Digit Security PIN (Fallback)</h3>
+        <p style="font-size: 0.8125rem; color: var(--ink-2); margin-bottom: var(--space-3);">
+          Used to sign in if the camera is unavailable or face recognition fails.
+        </p>
+
+        <div class="grid-2-equal" style="margin-bottom: var(--space-4);">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="input-pin">Set 6-Digit PIN</label>
+            <input type="password" id="input-pin" name="pin" class="form-input" maxlength="6" inputmode="numeric" placeholder="••••••" required style="font-family: var(--font-mono); font-size: 1.25rem; text-align: center;">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="input-pin-confirm">Confirm PIN</label>
+            <input type="password" id="input-pin-confirm" name="pin_confirm" class="form-input" maxlength="6" inputmode="numeric" placeholder="••••••" required style="font-family: var(--font-mono); font-size: 1.25rem; text-align: center;">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-next-step1" class="btn btn--primary btn--block btn--lg" style="margin-top: var(--space-4);">
+        Proceed to Step 2 &rarr;
+      </button>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: var(--space-4); font-size: 0.875rem; color: var(--ink-2);">
+    Already registered? <a href="/signin" style="color: var(--primary); font-weight: 600;">Sign in here</a>.
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/register.js';
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Emergency First Responder Summary{% endblock %}
+
+{% block main %}
+<div id="public-card-root" data-token="{{ token }}" class="public-card-container page-container--narrow animate-fade-in" style="max-width: 680px; margin: var(--space-4) auto;">
+
+  <!-- Header Banner -->
+  <div class="card" style="padding: var(--space-4); background: #0F172A; color: #FFFFFF; border-radius: var(--radius-card); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <svg width="24" height="24" style="color: #14B8A6;"><use href="/static/img/icons.svg#emergency"/></svg>
+      <div>
+        <strong style="display: block; font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase;">EMERGENCY FIRST RESPONDER DATA</strong>
+        <span style="font-size: 0.75rem; opacity: 0.8;">Scanned via Physical Wallet Health Card QR Token</span>
+      </div>
+    </div>
+    <span class="badge badge--danger" style="font-size: 0.75rem;">TRIAGE AID</span>
+  </div>
+
+  <!-- THE CRITICAL STRIP -->
+  <div class="critical-strip card" style="border: 1px solid var(--line); padding: var(--space-4); margin-bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: stretch; background: var(--surface);">
+    
+    <!-- Blood Group -->
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0F172A; color: #fff; padding: var(--space-3) var(--space-5); border-radius: 12px; min-width: 100px; text-align: center;">
+      <span style="font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;">BLOOD GROUP</span>
+      <span id="pub-blood" style="font-size: 2.75rem; font-weight: 900; line-height: 1; margin: 4px 0;">—</span>
+      <span style="font-size: 0.625rem; opacity: 0.7;">ON FILE</span>
+    </div>
+
+    <!-- Allergies -->
+    <div style="flex: 1; min-width: 200px;">
+      <div style="color: var(--danger); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; margin-bottom: 4px;">
+        SEVERE ALLERGIES
+      </div>
+      <div id="pub-allergies" style="display: flex; flex-wrap: wrap; gap: 4px; min-height: 36px; align-items: center;">
+        <span style="color: var(--ink-3); font-size: 0.875rem;">Loading allergies...</span>
+      </div>
+    </div>
+
+    <!-- Conditions -->
+    <div style="flex: 1; min-width: 180px;">
+      <div style="color: var(--ink); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; margin-bottom: 4px;">
+        CRITICAL CONDITIONS
+      </div>
+      <div id="pub-conditions" style="display: flex; flex-wrap: wrap; gap: 4px; min-height: 36px; align-items: center;">
+        <span style="color: var(--ink-3); font-size: 0.875rem;">Loading conditions...</span>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div style="min-width: 180px; border-left: 1px solid var(--line); padding-left: var(--space-3);">
+      <div style="color: var(--primary); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; margin-bottom: 4px;">
+        NEXT OF KIN / CONTACT
+      </div>
+      <div id="pub-contact" style="font-size: 0.875rem; color: var(--ink);">
+        —
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Patient Details -->
+  <div class="card" style="padding: var(--space-4); margin-bottom: var(--space-4);">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 id="pub-name" style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 0;">Patient</h1>
+        <div id="pub-meta" style="font-size: 0.8125rem; color: var(--ink-2); margin-top: 2px;">DOB: — &bull; Gender: —</div>
+      </div>
+      <a href="/signin" class="btn btn--secondary btn--sm">
+        Hospital Doctor Sign In &rarr;
+      </a>
+    </div>
+  </div>
+
+  <div style="text-align: center; font-size: 0.75rem; color: var(--ink-3);">
+    Decision-support tool only. Always verify patient identity before treatment.
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/public_card.js';
+{% endblock %}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="f2c-brand-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <!-- Clinical Teal Squircle Container -->
+  <rect width="48" height="48" rx="13" fill="url(#f2c-brand-grad)"/>
+  <!-- Biometric Targeting Corner Brackets -->
+  <path d="M9 16v-5a2 2 0 0 1 2-2h5" stroke="#5EEAD4" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M39 16v-5a2 2 0 0 0-2-2h-5" stroke="#5EEAD4" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M9 32v5a2 2 0 0 0 2 2h5" stroke="#5EEAD4" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M39 32v5a2 2 0 0 1-2 2h-5" stroke="#5EEAD4" stroke-width="2.25" stroke-linecap="round"/>
+  <!-- Central Clinical Cross -->
+  <path d="M24 13v22M13 24h22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- ECG Rhythm Accent -->
+  <path d="M8 24h7l2.5-4 3 8 2.5-5.5 1.5 2.5 1.5-1h8" stroke="#5EEAD4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

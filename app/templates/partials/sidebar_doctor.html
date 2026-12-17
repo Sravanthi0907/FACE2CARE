@@ -1,0 +1,38 @@
+{# Shared Centralized Doctor Portal Sidebar #}
+<div class="sidebar__brand-heading">
+  <span class="badge badge--strong"
+    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+    Doctor Portal
+  </span>
+</div>
+
+<nav class="sidebar__nav" aria-label="Doctor Portal Navigation">
+  <a href="/doctor/" class="nav-item {% if request.path == '/doctor/' %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true">
+      <use href="/static/img/icons.svg#emergency" />
+    </svg>
+    <span>Dashboard</span>
+  </a>
+  <a href="/doctor/scan"
+    class="nav-item {% if request.path in ['/doctor/scan', '/doctor/scan-result'] %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true">
+      <use href="/static/img/icons.svg#camera" />
+    </svg>
+    <span>Emergency Face Scan</span>
+  </a>
+  <a href="/doctor/patients" class="nav-item {% if request.path.startswith('/doctor/patient') %}active{% endif %}">
+    <svg width="18" height="18" aria-hidden="true">
+      <use href="/static/img/icons.svg#search" />
+    </svg>
+    <span>Patient Records</span>
+  </a>
+</nav>
+
+<div class="sidebar__footer" style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--line);">
+  <a href="/logout" class="nav-item nav-item--logout logout-btn" style="color: var(--danger);">
+    <svg width="18" height="18" aria-hidden="true">
+      <use href="/static/img/icons.svg#lock" />
+    </svg>
+    <span>Sign Out</span>
+  </a>
+</div>

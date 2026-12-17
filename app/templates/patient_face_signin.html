@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Patient Facial Sign-In{% endblock %}
+
+{% block main %}
+<div class="scan-view-container page-container--narrow animate-fade-in" style="text-align: center; padding: var(--space-4) 0 var(--space-8);">
+
+  <!-- Header -->
+  <div style="margin-bottom: var(--space-4);">
+    <div style="display: inline-flex; margin-bottom: var(--space-2);">
+      <span class="badge badge--strong" style="font-size: 0.8125rem; padding: 6px 14px; font-weight: 700;">
+        <svg width="16" height="16" aria-hidden="true" style="margin-right: 6px;"><use href="/static/img/icons.svg#face-id"/></svg>
+        PATIENT FACIAL RECOGNITION
+      </span>
+    </div>
+    <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--ink); margin: 0 0 6px;">
+      Instant Facial Sign In
+    </h1>
+    <p style="font-size: 0.875rem; color: var(--ink-2); margin: 0 auto; max-width: 500px;">
+      Aim your camera at your face. The system will detect your face, verify liveness, and identify your medical record in seconds.
+    </p>
+  </div>
+
+  <!-- Camera Viewport with Signature Scan Overlay -->
+  <div class="camera-viewport" data-state="idle" style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-4); box-shadow: 0 8px 24px rgba(0,0,0,0.25);">
+    <video id="scan-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);"></video>
+    <canvas id="scan-canvas" hidden></canvas>
+    
+    <!-- Target Corner Brackets & Reticle -->
+    <div class="camera-overlay">
+      <div class="camera-reticle"></div>
+      <div class="scan-line" id="scan-laser-line"></div>
+    </div>
+
+    <!-- Status Badge overlay -->
+    <div id="scan-status-pill" style="position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.75); backdrop-filter: blur(4px); color: #fff; padding: 6px 14px; border-radius: var(--radius-pill); font-size: 0.8125rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);" id="scan-status-dot"></span>
+      <span id="scan-status-text">Starting Camera...</span>
+    </div>
+
+    <!-- Hint text bar at bottom of video -->
+    <div id="scan-hint" style="position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(15,23,42,0.85); color: #fff; font-size: 0.875rem; padding: 8px 12px; border-radius: var(--radius-btn); line-height: 1.4;">
+      Align your face inside the viewfinder
+    </div>
+  </div>
+
+  <!-- Controls Bar: ONLY Scan and Upload Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center;">
+    <button type="button" id="btn-manual-trigger" class="btn btn--primary btn--lg" style="flex: 2; min-width: 180px;">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#scan"/></svg> Scan &amp; Identify
+    </button>
+    <button type="button" id="btn-upload-scan-file" class="btn btn--secondary btn--lg" style="flex: 1; min-width: 140px;" title="Upload Patient Photo">
+      <svg width="20" height="20" aria-hidden="true"><use href="/static/img/icons.svg#file"/></svg> Upload Photo
+    </button>
+    <input type="file" id="scan-file-input" accept="image/*" hidden>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+import '/static/js/pages/patient_face_signin.js';
+{% endblock %}

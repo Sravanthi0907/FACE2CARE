@@ -1,0 +1,1540 @@
+{
+  "_js_referenced_ids": {
+    "js/core/api.js": [],
+    "js/core/camera.js": [],
+    "js/core/theme.js": [
+      "theme-toggle-btn"
+    ],
+    "js/core/ui.js": [
+      "dialog-overlay",
+      "toast-container"
+    ],
+    "js/pages/admin/admin.js": [
+      "approvals-tbody",
+      "audit-tbody",
+      "backup-result-msg",
+      "btn-create-backup",
+      "btn-export-audit",
+      "btn-save-settings",
+      "btn-submit-merge",
+      "check-active-liveness",
+      "check-passive-liveness",
+      "form-admin-settings",
+      "form-merge-records",
+      "input-audit-search",
+      "merge-reason",
+      "merge-source-id",
+      "merge-target-id",
+      "overview-panel",
+      "select-audit-action",
+      "set-possible",
+      "set-scan-rate",
+      "set-session-timeout",
+      "set-strong",
+      "stat-audit",
+      "stat-doctors",
+      "stat-patients",
+      "stat-pending"
+    ],
+    "js/pages/auth/patient_face_signin.js": [
+      "btn-manual-trigger",
+      "btn-upload-scan-file",
+      "scan-canvas",
+      "scan-file-input",
+      "scan-hint",
+      "scan-status-dot",
+      "scan-status-text",
+      "scan-video"
+    ],
+    "js/pages/auth/register.js": [
+      "btn-capture-pose",
+      "btn-complete-enrol",
+      "btn-next-step1",
+      "btn-retake-enrol",
+      "btn-start-enrol-cam",
+      "check-consent",
+      "check-qr-enabled",
+      "doctor-fields",
+      "enrol-canvas",
+      "enrol-hint-bar",
+      "enrol-video",
+      "form-step1",
+      "form-step2",
+      "input-aadhaar",
+      "input-dept",
+      "input-dob",
+      "input-ec-name",
+      "input-ec-phone",
+      "input-ec-relation",
+      "input-fullname",
+      "input-hospital",
+      "input-licence",
+      "input-phone",
+      "input-pin",
+      "input-pin-confirm",
+      "input-username",
+      "select-blood-group",
+      "select-gender",
+      "select-role",
+      "step-divider-med-profile",
+      "step-indicator-med-profile",
+      "step-num-face",
+      "step3-div-med",
+      "step3-item-med",
+      "step3-num-face",
+      "tag-allergies",
+      "tag-conditions",
+      "tag-medications"
+    ],
+    "js/pages/auth/signin_admin.js": [
+      "btn-admin-submit",
+      "form-admin-login",
+      "input-admin-pass",
+      "input-admin-user"
+    ],
+    "js/pages/auth/signin_doctor.js": [
+      "box-doctor-face",
+      "box-doctor-pin",
+      "btn-capture-face",
+      "btn-doctor-change-user",
+      "btn-doctor-check",
+      "btn-doctor-mode-face",
+      "btn-doctor-mode-pin",
+      "btn-doctor-submit-pin",
+      "btn-start-camera",
+      "display-doctor-user",
+      "form-doctor-check",
+      "form-doctor-pin",
+      "input-doctor-pin",
+      "input-doctor-username",
+      "login-canvas",
+      "login-hint-bar",
+      "login-video",
+      "section-doctor-verify"
+    ],
+    "js/pages/auth/signin_patient.js": [
+      "box-face-login",
+      "box-pin-login",
+      "btn-capture-face",
+      "btn-mode-face",
+      "btn-mode-pin",
+      "btn-patient-change-user",
+      "btn-patient-check",
+      "btn-patient-submit-pin",
+      "btn-start-camera",
+      "display-patient-user",
+      "form-patient-check",
+      "form-patient-pin",
+      "input-patient-pin",
+      "input-patient-username",
+      "login-canvas",
+      "login-hint-bar",
+      "login-video",
+      "section-patient-verify"
+    ],
+    "js/pages/doctor/home.js": [
+      "diag-access-reason",
+      "input-search-patient",
+      "search-placeholder",
+      "search-results-list"
+    ],
+    "js/pages/doctor/patient_checkup.js": [
+      "allergies-modal-list",
+      "btn-add-rx-item",
+      "btn-open-edit-allergies",
+      "btn-open-edit-bg",
+      "btn-save-blood-group",
+      "btn-save-consultation",
+      "card-allergies-list",
+      "card-blood-group",
+      "card-blood-group-sub",
+      "checkup-root",
+      "form-add-allergy-modal",
+      "form-consultation-entry",
+      "form-edit-blood-group",
+      "history-total-count",
+      "input-bp",
+      "input-chief-complaint",
+      "input-diagnosis",
+      "input-duration",
+      "input-new-allergy",
+      "input-pulse",
+      "input-spo2",
+      "input-temp",
+      "meta-dob-age",
+      "meta-gender",
+      "meta-patient-id",
+      "meta-phone",
+      "modal-allergies",
+      "modal-blood-group",
+      "patient-name",
+      "patient-thumb-container",
+      "previous-consultations-container",
+      "rx-name",
+      "select-allergy-severity",
+      "select-blood-group",
+      "staged-med-count",
+      "staged-prescriptions-list",
+      "textarea-examination",
+      "textarea-note",
+      "textarea-prescriptions"
+    ],
+    "js/pages/doctor/patient_emergency.js": [
+      "cs-allergies",
+      "cs-blood-group",
+      "cs-contact",
+      "emergency-root",
+      "entries-feed",
+      "meta-address",
+      "meta-dob-age",
+      "meta-gender",
+      "meta-patient-id",
+      "meta-phone",
+      "patient-name",
+      "patient-thumb-container"
+    ],
+    "js/pages/doctor/patients.js": [
+      "diag-access-reason",
+      "input-directory-search",
+      "search-placeholder",
+      "search-results-list"
+    ],
+    "js/pages/doctor/scan.js": [
+      "btn-flip-cam",
+      "btn-manual-trigger",
+      "btn-start-scan-cam",
+      "btn-upload-scan-file",
+      "scan-canvas",
+      "scan-file-input",
+      "scan-hint",
+      "scan-status-dot",
+      "scan-status-text",
+      "scan-video"
+    ],
+    "js/pages/doctor/scan_result.js": [
+      "candidates-container",
+      "match-tier-alert",
+      "match-tier-badge",
+      "match-tier-icon",
+      "match-tier-message"
+    ],
+    "js/pages/landing.js": [
+      "hero-actions"
+    ],
+    "js/pages/patient/home.js": [
+      "pat-allergies-list",
+      "pat-blood-group",
+      "pat-conditions-list",
+      "pat-contact-info",
+      "pat-welcome-name"
+    ],
+    "js/pages/patient/profile.js": [
+      "btn-save-profile",
+      "form-patient-profile",
+      "input-pro-address",
+      "input-pro-ec-name",
+      "input-pro-ec-phone",
+      "input-pro-ec-relation",
+      "input-pro-phone",
+      "pro-aadhaar",
+      "pro-dob-gender",
+      "pro-name"
+    ],
+    "js/pages/patient/public_card.js": [
+      "pub-allergies",
+      "pub-blood",
+      "pub-conditions",
+      "pub-contact",
+      "pub-meta",
+      "pub-name",
+      "public-card-root"
+    ],
+    "js/pages/patient/quick_details.js": [
+      "details-card",
+      "details-loading",
+      "emergency-contacts-list",
+      "patient-address",
+      "patient-age",
+      "patient-blood-group",
+      "patient-code",
+      "patient-gender",
+      "patient-language",
+      "patient-name"
+    ],
+    "js/pages/patient/record.js": [
+      "btn-request-correction",
+      "cor-field",
+      "cor-reason",
+      "cor-val",
+      "rec-allergies",
+      "rec-blood-group",
+      "rec-conditions",
+      "rec-entries-list"
+    ],
+    "js/pages/patient_reminders.js": [
+      "reminders-list"
+    ],
+    "js/pages/signin.js": [
+      "box-face-login",
+      "box-pin-login",
+      "btn-admin-submit",
+      "btn-capture-face",
+      "btn-change-user",
+      "btn-check-user",
+      "btn-mode-face",
+      "btn-mode-pin",
+      "btn-start-camera",
+      "btn-submit-pin",
+      "display-verified-user",
+      "form-admin-login",
+      "form-pin-login",
+      "form-username",
+      "input-admin-pass",
+      "input-admin-user",
+      "input-pin",
+      "input-username",
+      "login-canvas",
+      "login-hint-bar",
+      "login-video",
+      "panel-admin",
+      "panel-clinical",
+      "section-verify",
+      "tab-btn-admin",
+      "tab-btn-clinical"
+    ]
+  },
+  "layouts/base.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-theme"
+    ],
+    "file": "layouts/base.html",
+    "hrefs": [
+      "#main-content",
+      "/static/css/base.css",
+      "/static/css/camera.css",
+      "/static/css/components.css",
+      "/static/css/layout.css",
+      "/static/css/tokens.css",
+      "/static/manifest.webmanifest"
+    ],
+    "ids": [
+      "dialog-overlay",
+      "main-content",
+      "portal-sidebar",
+      "sidebar-backdrop",
+      "toast-container"
+    ],
+    "inputs": [],
+    "names": [
+      "csrf-token",
+      "theme-color",
+      "viewport"
+    ]
+  },
+  "pages/admin/approvals.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/admin/approvals.html",
+    "hrefs": [
+      "/admin/"
+    ],
+    "ids": [
+      "approvals-panel",
+      "approvals-tbody"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/admin/audit.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/admin/audit.html",
+    "hrefs": [
+      "/static/img/icons.svg#file"
+    ],
+    "ids": [
+      "audit-panel",
+      "audit-tbody",
+      "btn-export-audit",
+      "input-audit-search",
+      "select-audit-action"
+    ],
+    "inputs": [
+      {
+        "id": "input-audit-search",
+        "required": false,
+        "tag": "input",
+        "type": "search"
+      },
+      {
+        "id": "select-audit-action",
+        "required": false,
+        "tag": "select"
+      }
+    ],
+    "names": []
+  },
+  "pages/admin/data.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/admin/data.html",
+    "hrefs": [
+      "/static/img/icons.svg#file"
+    ],
+    "ids": [
+      "backup-result-msg",
+      "btn-create-backup"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/admin/overview.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/admin/overview.html",
+    "hrefs": [],
+    "ids": [
+      "overview-panel",
+      "stat-audit",
+      "stat-doctors",
+      "stat-patients"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/admin/settings.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/admin/settings.html",
+    "hrefs": [],
+    "ids": [
+      "btn-save-settings",
+      "check-active-liveness",
+      "check-passive-liveness",
+      "form-admin-settings",
+      "set-possible",
+      "set-scan-rate",
+      "set-session-timeout",
+      "set-strong",
+      "settings-panel"
+    ],
+    "inputs": [
+      {
+        "id": "check-active-liveness",
+        "required": false,
+        "tag": "input",
+        "type": "checkbox"
+      },
+      {
+        "id": "check-passive-liveness",
+        "required": false,
+        "tag": "input",
+        "type": "checkbox"
+      },
+      {
+        "id": "set-possible",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      },
+      {
+        "id": "set-scan-rate",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      },
+      {
+        "id": "set-session-timeout",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      },
+      {
+        "id": "set-strong",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      }
+    ],
+    "names": []
+  },
+  "pages/auth/patient_face_signin.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-state"
+    ],
+    "file": "pages/auth/patient_face_signin.html",
+    "hrefs": [
+      "/static/img/icons.svg#face-id",
+      "/static/img/icons.svg#file",
+      "/static/img/icons.svg#scan"
+    ],
+    "ids": [
+      "btn-manual-trigger",
+      "btn-upload-scan-file",
+      "scan-canvas",
+      "scan-file-input",
+      "scan-hint",
+      "scan-laser-line",
+      "scan-status-dot",
+      "scan-status-pill",
+      "scan-status-text",
+      "scan-video"
+    ],
+    "inputs": [
+      {
+        "id": "scan-file-input",
+        "required": false,
+        "tag": "input",
+        "type": "file"
+      }
+    ],
+    "names": []
+  },
+  "pages/auth/register_step1.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/register_step1.html",
+    "hrefs": [
+      "/signin"
+    ],
+    "ids": [
+      "btn-next-step1",
+      "doctor-fields",
+      "form-step1",
+      "input-aadhaar",
+      "input-dept",
+      "input-dob",
+      "input-fullname",
+      "input-hospital",
+      "input-licence",
+      "input-phone",
+      "input-pin",
+      "input-pin-confirm",
+      "input-username",
+      "select-gender",
+      "select-role",
+      "step-divider-med-profile",
+      "step-indicator-med-profile",
+      "step-num-face"
+    ],
+    "inputs": [
+      {
+        "id": "input-aadhaar",
+        "maxlength": "12",
+        "name": "aadhaar",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-dept",
+        "name": "department",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-dob",
+        "name": "dob",
+        "required": true,
+        "tag": "input",
+        "type": "date"
+      },
+      {
+        "id": "input-fullname",
+        "name": "full_name",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-hospital",
+        "name": "hospital",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-licence",
+        "name": "licence_no",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-phone",
+        "maxlength": "10",
+        "name": "phone",
+        "pattern": "[0-9]{10}",
+        "required": true,
+        "tag": "input",
+        "type": "tel"
+      },
+      {
+        "id": "input-pin",
+        "inputmode": "numeric",
+        "maxlength": "6",
+        "name": "pin",
+        "required": true,
+        "tag": "input",
+        "type": "password"
+      },
+      {
+        "id": "input-pin-confirm",
+        "inputmode": "numeric",
+        "maxlength": "6",
+        "name": "pin_confirm",
+        "required": true,
+        "tag": "input",
+        "type": "password"
+      },
+      {
+        "autocomplete": "username",
+        "id": "input-username",
+        "name": "username",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "select-gender",
+        "name": "gender",
+        "required": true,
+        "tag": "select"
+      },
+      {
+        "id": "select-role",
+        "name": "role",
+        "required": true,
+        "tag": "select"
+      }
+    ],
+    "names": [
+      "aadhaar",
+      "department",
+      "dob",
+      "full_name",
+      "gender",
+      "hospital",
+      "licence_no",
+      "phone",
+      "pin",
+      "pin_confirm",
+      "role",
+      "username"
+    ]
+  },
+  "pages/auth/register_step2.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/register_step2.html",
+    "hrefs": [
+      "/register",
+      "/static/img/icons.svg#phone"
+    ],
+    "ids": [
+      "btn-next-step2",
+      "check-qr-enabled",
+      "form-step2",
+      "input-ec-name",
+      "input-ec-phone",
+      "input-ec-relation",
+      "select-blood-group",
+      "tag-allergies",
+      "tag-conditions",
+      "tag-medications"
+    ],
+    "inputs": [
+      {
+        "id": "check-qr-enabled",
+        "name": "allow_qr_card",
+        "required": false,
+        "tag": "input",
+        "type": "checkbox"
+      },
+      {
+        "id": "input-ec-name",
+        "name": "ec_name",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-ec-phone",
+        "maxlength": "10",
+        "name": "ec_phone",
+        "required": true,
+        "tag": "input",
+        "type": "tel"
+      },
+      {
+        "id": "input-ec-relation",
+        "name": "ec_relation",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "select-blood-group",
+        "name": "blood_group",
+        "required": true,
+        "tag": "select"
+      }
+    ],
+    "names": [
+      "allow_qr_card",
+      "blood_group",
+      "ec_name",
+      "ec_phone",
+      "ec_relation"
+    ]
+  },
+  "pages/auth/register_step3.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-pose"
+    ],
+    "file": "pages/auth/register_step3.html",
+    "hrefs": [
+      "/register/step2",
+      "/static/img/icons.svg#camera"
+    ],
+    "ids": [
+      "btn-capture-pose",
+      "btn-complete-enrol",
+      "btn-retake-enrol",
+      "btn-start-enrol-cam",
+      "check-consent",
+      "enrol-canvas",
+      "enrol-face-oval",
+      "enrol-hint-bar",
+      "enrol-video",
+      "pose-tracker",
+      "step-progress-bar",
+      "step3-div-med",
+      "step3-item-med",
+      "step3-num-face"
+    ],
+    "inputs": [
+      {
+        "id": "check-consent",
+        "required": true,
+        "tag": "input",
+        "type": "checkbox"
+      }
+    ],
+    "names": []
+  },
+  "pages/auth/role_chooser.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/role_chooser.html",
+    "hrefs": [
+      "/static/img/icons.svg#chevron-right",
+      "/static/img/icons.svg#doctor",
+      "/static/img/icons.svg#person"
+    ],
+    "ids": [
+      "btn-select-doctor",
+      "btn-select-patient"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/auth/signin_admin.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/signin_admin.html",
+    "hrefs": [
+      "/signin",
+      "/static/img/icons.svg#shield"
+    ],
+    "ids": [
+      "btn-admin-submit",
+      "form-admin-login",
+      "input-admin-pass",
+      "input-admin-user"
+    ],
+    "inputs": [
+      {
+        "autocomplete": "current-password",
+        "id": "input-admin-pass",
+        "name": "password",
+        "required": true,
+        "tag": "input",
+        "type": "password"
+      },
+      {
+        "autocomplete": "username",
+        "id": "input-admin-user",
+        "name": "username",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      }
+    ],
+    "names": [
+      "password",
+      "username"
+    ]
+  },
+  "pages/auth/signin_doctor.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/signin_doctor.html",
+    "hrefs": [
+      "/register?role=doctor",
+      "/signin",
+      "/static/img/icons.svg#camera",
+      "/static/img/icons.svg#emergency",
+      "/static/img/icons.svg#key"
+    ],
+    "ids": [
+      "box-doctor-face",
+      "box-doctor-pin",
+      "btn-capture-face",
+      "btn-doctor-change-user",
+      "btn-doctor-check",
+      "btn-doctor-mode-face",
+      "btn-doctor-mode-pin",
+      "btn-doctor-submit-pin",
+      "btn-start-camera",
+      "display-doctor-user",
+      "form-doctor-check",
+      "form-doctor-pin",
+      "input-doctor-pin",
+      "input-doctor-username",
+      "login-canvas",
+      "login-face-overlay",
+      "login-hint-bar",
+      "login-portal",
+      "login-video",
+      "section-doctor-verify"
+    ],
+    "inputs": [
+      {
+        "id": "input-doctor-pin",
+        "inputmode": "numeric",
+        "maxlength": "6",
+        "name": "pin",
+        "pattern": "[0-9]{6}",
+        "required": true,
+        "tag": "input",
+        "type": "password"
+      },
+      {
+        "autocomplete": "username",
+        "id": "input-doctor-username",
+        "name": "username",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "login-portal",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      }
+    ],
+    "names": [
+      "pin",
+      "username"
+    ]
+  },
+  "pages/auth/signin_patient.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/signin_patient.html",
+    "hrefs": [
+      "/register",
+      "/signin",
+      "/static/img/icons.svg#camera",
+      "/static/img/icons.svg#heart",
+      "/static/img/icons.svg#key"
+    ],
+    "ids": [
+      "box-face-login",
+      "box-pin-login",
+      "btn-capture-face",
+      "btn-mode-face",
+      "btn-mode-pin",
+      "btn-patient-change-user",
+      "btn-patient-check",
+      "btn-patient-submit-pin",
+      "btn-start-camera",
+      "display-patient-user",
+      "form-patient-check",
+      "form-patient-pin",
+      "input-patient-pin",
+      "input-patient-username",
+      "login-canvas",
+      "login-face-overlay",
+      "login-hint-bar",
+      "login-portal",
+      "login-video",
+      "section-patient-verify"
+    ],
+    "inputs": [
+      {
+        "id": "input-patient-pin",
+        "inputmode": "numeric",
+        "maxlength": "6",
+        "name": "pin",
+        "pattern": "[0-9]{6}",
+        "required": true,
+        "tag": "input",
+        "type": "password"
+      },
+      {
+        "autocomplete": "username",
+        "id": "input-patient-username",
+        "name": "username",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "login-portal",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      }
+    ],
+    "names": [
+      "pin",
+      "username"
+    ]
+  },
+  "pages/auth/signin_portal_chooser.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/auth/signin_portal_chooser.html",
+    "hrefs": [
+      "/register",
+      "/register?role=doctor",
+      "/signin/admin",
+      "/signin/doctor",
+      "/signin/patient",
+      "/static/img/icons.svg#emergency",
+      "/static/img/icons.svg#heart",
+      "/static/img/icons.svg#shield"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/doctor/home.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/doctor/home.html",
+    "hrefs": [
+      "/doctor/scan",
+      "/static/img/icons.svg#camera",
+      "/static/img/icons.svg#search"
+    ],
+    "ids": [
+      "input-search-patient",
+      "scan-btn",
+      "search-placeholder",
+      "search-results-box",
+      "search-results-list"
+    ],
+    "inputs": [
+      {
+        "autocomplete": "off",
+        "id": "input-search-patient",
+        "required": false,
+        "tag": "input",
+        "type": "search"
+      }
+    ],
+    "names": []
+  },
+  "pages/doctor/patient_checkup.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-modal",
+      "data-patient-id"
+    ],
+    "file": "pages/doctor/patient_checkup.html",
+    "hrefs": [
+      "/doctor/",
+      "/doctor/patient/{{ patient_id }}/emergency",
+      "/static/img/icons.svg#check",
+      "/static/img/icons.svg#person"
+    ],
+    "ids": [
+      "allergies-modal-list",
+      "btn-add-allergy",
+      "btn-add-rx-item",
+      "btn-open-edit-allergies",
+      "btn-open-edit-bg",
+      "btn-save-blood-group",
+      "btn-save-consultation",
+      "card-allergies-list",
+      "card-blood-group",
+      "card-blood-group-sub",
+      "checkup-root",
+      "form-add-allergy-modal",
+      "form-add-medication",
+      "form-consultation-entry",
+      "form-edit-blood-group",
+      "form-edit-health-details",
+      "history-total-count",
+      "input-bp",
+      "input-chief-complaint",
+      "input-diagnosis",
+      "input-duration",
+      "input-new-allergy",
+      "input-pulse",
+      "input-spo2",
+      "input-temp",
+      "meta-dob-age",
+      "meta-gender",
+      "meta-patient-id",
+      "meta-phone",
+      "modal-allergies",
+      "modal-blood-group",
+      "patient-meta",
+      "patient-name",
+      "patient-thumb-container",
+      "previous-consultations-container",
+      "rx-dosage",
+      "rx-duration",
+      "rx-freq",
+      "rx-instructions",
+      "rx-name",
+      "rx-strength",
+      "select-allergy-severity",
+      "select-blood-group",
+      "staged-med-count",
+      "staged-prescriptions-list",
+      "textarea-examination",
+      "textarea-note",
+      "textarea-prescriptions",
+      "{{ patient_id }}"
+    ],
+    "inputs": [
+      {
+        "id": "input-bp",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-chief-complaint",
+        "required": true,
+        "tag": "textarea"
+      },
+      {
+        "id": "input-diagnosis",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "input-duration",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "input-new-allergy",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-pulse",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      },
+      {
+        "id": "input-spo2",
+        "required": false,
+        "tag": "input",
+        "type": "number"
+      },
+      {
+        "id": "input-temp",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "rx-dosage",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "rx-duration",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "rx-freq",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "rx-instructions",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "rx-name",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "rx-strength",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "select-allergy-severity",
+        "required": false,
+        "tag": "select"
+      },
+      {
+        "id": "select-blood-group",
+        "required": false,
+        "tag": "select"
+      },
+      {
+        "id": "textarea-examination",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "textarea-note",
+        "required": false,
+        "tag": "input",
+        "type": "hidden"
+      },
+      {
+        "id": "textarea-prescriptions",
+        "required": false,
+        "tag": "textarea"
+      }
+    ],
+    "names": []
+  },
+  "pages/doctor/patient_emergency.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-patient-id"
+    ],
+    "file": "pages/doctor/patient_emergency.html",
+    "hrefs": [
+      "/doctor/patient/{{ patient_id }}/checkup",
+      "/static/img/icons.svg#person",
+      "/static/img/icons.svg#phone",
+      "/static/img/icons.svg#warning"
+    ],
+    "ids": [
+      "cs-allergies",
+      "cs-blood-group",
+      "cs-conditions",
+      "cs-contact",
+      "cs-medications-summary",
+      "emergency-root",
+      "entries-feed",
+      "medications-list",
+      "meta-address",
+      "meta-dob-age",
+      "meta-gender",
+      "meta-patient-id",
+      "meta-phone",
+      "patient-meta",
+      "patient-name",
+      "patient-status-badge",
+      "patient-thumb-container",
+      "{{ patient_id }}"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/doctor/patients.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/doctor/patients.html",
+    "hrefs": [
+      "/static/img/icons.svg#search"
+    ],
+    "ids": [
+      "input-directory-search",
+      "search-placeholder",
+      "search-results-box",
+      "search-results-list"
+    ],
+    "inputs": [
+      {
+        "autocomplete": "off",
+        "id": "input-directory-search",
+        "required": false,
+        "tag": "input",
+        "type": "search"
+      }
+    ],
+    "names": []
+  },
+  "pages/doctor/scan.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-state"
+    ],
+    "file": "pages/doctor/scan.html",
+    "hrefs": [
+      "/doctor/",
+      "/static/img/icons.svg#camera",
+      "/static/img/icons.svg#file",
+      "/static/img/icons.svg#refresh",
+      "/static/img/icons.svg#scan"
+    ],
+    "ids": [
+      "btn-flip-cam",
+      "btn-manual-trigger",
+      "btn-start-scan-cam",
+      "btn-upload-scan-file",
+      "scan-canvas",
+      "scan-file-input",
+      "scan-hint",
+      "scan-laser-line",
+      "scan-status-dot",
+      "scan-status-pill",
+      "scan-status-text",
+      "scan-video"
+    ],
+    "inputs": [
+      {
+        "id": "scan-file-input",
+        "required": false,
+        "tag": "input",
+        "type": "file"
+      }
+    ],
+    "names": []
+  },
+  "pages/doctor/scan_result.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/doctor/scan_result.html",
+    "hrefs": [
+      "/doctor/",
+      "/doctor/scan",
+      "/static/img/icons.svg#camera"
+    ],
+    "ids": [
+      "candidates-container",
+      "match-tier-alert",
+      "match-tier-badge",
+      "match-tier-icon",
+      "match-tier-message"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/healthcard.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/patient/healthcard.html",
+    "hrefs": [
+      "/static/css/print.css",
+      "/static/img/icons.svg#print"
+    ],
+    "ids": [
+      "btn-print-card",
+      "card-allergies",
+      "card-blood",
+      "card-contact",
+      "card-dob-gender",
+      "card-name",
+      "card-qr-container"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/home.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/patient/home.html",
+    "hrefs": [
+      "/static/img/icons.svg#alert-triangle",
+      "/static/img/icons.svg#heart",
+      "/static/img/icons.svg#phone"
+    ],
+    "ids": [
+      "pat-allergies-list",
+      "pat-blood-group",
+      "pat-conditions-list",
+      "pat-contact-info",
+      "pat-welcome-name"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/profile.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/patient/profile.html",
+    "hrefs": [],
+    "ids": [
+      "btn-save-profile",
+      "form-patient-profile",
+      "input-pro-address",
+      "input-pro-ec-name",
+      "input-pro-ec-phone",
+      "input-pro-ec-relation",
+      "input-pro-phone",
+      "pro-aadhaar",
+      "pro-dob-gender",
+      "pro-name"
+    ],
+    "inputs": [
+      {
+        "id": "input-pro-address",
+        "name": "address",
+        "required": false,
+        "tag": "textarea"
+      },
+      {
+        "id": "input-pro-ec-name",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-pro-ec-phone",
+        "maxlength": "10",
+        "required": true,
+        "tag": "input",
+        "type": "tel"
+      },
+      {
+        "id": "input-pro-ec-relation",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "input-pro-phone",
+        "maxlength": "10",
+        "name": "phone",
+        "required": true,
+        "tag": "input",
+        "type": "tel"
+      }
+    ],
+    "names": [
+      "address",
+      "phone"
+    ]
+  },
+  "pages/patient/public_qr_card.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-token"
+    ],
+    "file": "pages/patient/public_qr_card.html",
+    "hrefs": [
+      "/signin",
+      "/static/img/icons.svg#emergency"
+    ],
+    "ids": [
+      "pub-allergies",
+      "pub-blood",
+      "pub-conditions",
+      "pub-contact",
+      "pub-meta",
+      "pub-name",
+      "public-card-root"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/quick_details.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/patient/quick_details.html",
+    "hrefs": [
+      "/logout",
+      "/static/img/icons.svg#emergency",
+      "/static/img/icons.svg#lock",
+      "/static/img/icons.svg#pin",
+      "/static/img/icons.svg#shield"
+    ],
+    "ids": [
+      "details-card",
+      "details-loading",
+      "emergency-contacts-list",
+      "patient-address",
+      "patient-age",
+      "patient-blood-group",
+      "patient-code",
+      "patient-gender",
+      "patient-name"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/record.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/patient/record.html",
+    "hrefs": [],
+    "ids": [
+      "rec-allergies",
+      "rec-blood-group",
+      "rec-conditions",
+      "rec-entries-list"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/patient/reminders.html": {
+    "actions": [],
+    "data_attrs": [
+      "data-day",
+      "data-id"
+    ],
+    "file": "pages/patient/reminders.html",
+    "hrefs": [
+      "/static/img/icons.svg#clock",
+      "/static/img/icons.svg#pill",
+      "/static/img/icons.svg#plus",
+      "/static/img/icons.svg#trash"
+    ],
+    "ids": [
+      "${m.id}",
+      "alarm-days-container",
+      "btn-add-reminder",
+      "btn-quick-everyday",
+      "btn-quick-weekdays",
+      "btn-quick-weekends",
+      "rem-alarm-time",
+      "rem-med-inst",
+      "rem-med-name",
+      "reminders-list-container"
+    ],
+    "inputs": [
+      {
+        "id": "rem-alarm-time",
+        "required": true,
+        "tag": "input",
+        "type": "time"
+      },
+      {
+        "id": "rem-med-inst",
+        "required": false,
+        "tag": "input",
+        "type": "text"
+      },
+      {
+        "id": "rem-med-name",
+        "required": true,
+        "tag": "input",
+        "type": "text"
+      }
+    ],
+    "names": []
+  },
+  "pages/public/about.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/about.html",
+    "hrefs": [
+      "/",
+      "/static/img/icons.svg#alert-triangle",
+      "/static/img/icons.svg#camera",
+      "/static/img/icons.svg#lock",
+      "/static/img/icons.svg#shield"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/errors/403.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/errors/403.html",
+    "hrefs": [
+      "/"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/errors/404.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/errors/404.html",
+    "hrefs": [
+      "/"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/landing.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/landing.html",
+    "hrefs": [
+      "/patient/face-signin",
+      "/static/img/icons.svg#emergency",
+      "/static/img/icons.svg#face-id"
+    ],
+    "ids": [
+      "btn-hero-scan"
+    ],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/privacy_policy.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/privacy_policy.html",
+    "hrefs": [
+      "/"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/terms.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/terms.html",
+    "hrefs": [
+      "/"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  },
+  "pages/public/waiting_approval.html": {
+    "actions": [],
+    "data_attrs": [],
+    "file": "pages/public/waiting_approval.html",
+    "hrefs": [
+      "/",
+      "/signin",
+      "/static/img/icons.svg#clock"
+    ],
+    "ids": [],
+    "inputs": [],
+    "names": []
+  }
+}
